@@ -1,0 +1,54 @@
+
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.nav-link {
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #D4AF62;
+}
+
+.mobile-link {
+  display: flex;
+  padding: 13px 5px;
+  color: white;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.yellow-btn {
+  @apply bg-[#D4AF62] flex items-center gap-2 text-[#071A35] px-5 py-3 rounded-full font-semibold transition duration-300;
+}
+.yellow-btn:hover{
+  @apply bg-white transition duration-600;
+}
+
+.mobile-link:hover,
+.mobile-sub-link:hover {
+  color: #D4AF62;
+}
+
+.mobile-sub-link {
+  display: block;
+  padding: 11px 5px;
+  color: #e5e7eb;
+  font-size: 14px;
+}
