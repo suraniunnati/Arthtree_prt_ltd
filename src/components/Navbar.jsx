@@ -36,10 +36,10 @@ function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#071A35] text-white shadow-lg">
+    <nav className="absolute top-0 z-50 text-white w-full">
       <div className="w-full mx-auto px-5 lg:px-8">
 
-        <div className="h-25 flex items-center justify-evenly overflow-hidden">
+        <div className="h-25 flex items-center justify-evenly ">
 
           {/* Logo */}
           <div className="logo">

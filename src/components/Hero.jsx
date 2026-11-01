@@ -44,21 +44,6 @@ function Hero() {
             </a>
           </div>
 
-          {/* TRUST SECTION */}
-          <div className="hero-trust">
-
-            <div className="hero-avatars">
-              <span>AS</span>
-              <span>RP</span>
-              <span>NJ</span>
-            </div>
-
-            <div>
-              <h4>Guidance you can count on</h4>
-              <p>Personal. Practical. Professional.</p>
-            </div>
-
-          </div>
         </motion.div>
 
       </div>
