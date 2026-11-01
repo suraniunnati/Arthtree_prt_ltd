@@ -5,6 +5,35 @@ import { ArrowRight, TrendingUp, IndianRupee } from "lucide-react";
 function Hero() {
   return (
     <section className="hero-section flex items-center justify-center w-full">
+      
+{/* ROLLING GOLD COIN */}
+<motion.div
+  className="rolling-coin"
+  initial={{
+    x: -650,
+    rotate: -1080,
+    opacity: 0,
+    scale: 0.6,
+  }}
+  animate={{
+    x: 0,
+    rotate: 0,
+    opacity: 1,
+    scale: 1,
+  }}
+  transition={{
+    duration: 2.8,
+    delay: 0.5,
+    ease: [0.16, 1, 0.3, 1],
+  }}
+>
+  <img
+    src="/coin.png"
+    alt="Golden Rupee Coin"
+    className="coin-image"
+  />
+</motion.div>
+
 
       {/* LEFT CONTENT */}
       <div className="hero-content w-1/2">
