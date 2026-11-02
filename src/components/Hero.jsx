@@ -4,39 +4,43 @@ import { ArrowRight, TrendingUp, IndianRupee } from "lucide-react";
 
 function Hero() {
   return (
-    <section className="hero-section flex items-center justify-center w-full">
+    <section className="hero-section flex max-md:flex-col items-center justify-center w-full">
       
-{/* ROLLING GOLD COIN */}
+
+{/* 3D FLIPPING COIN JOURNEY */}
+
 <motion.div
-  className="rolling-coin"
+  className="journey-coin"
   initial={{
-    x: -650,
-    rotate: -1080,
+    left: "-6%",
+    top: "80%",
+    rotateY: 0,
+    rotateZ: 0,
+     scale: 3,   
     opacity: 0,
-    scale: 0.6,
   }}
   animate={{
-    x: 0,
-    rotate: 0,
-    opacity: 1,
-    scale: 1,
+    left: ["-6%", "12%", "30%", "49%", "80%"],
+    top: ["0%", "22%", "46%", "49%", "50%"],
+    rotateY: [0, 360, 720, 1080, 1440],
+    rotateZ: [0, 360, 720, 1080, 1440],
+    scale: [3, 2.5, 1.8, 1],  // Big to small
+    opacity: [0, 1, 1, 1,1, 0],
   }}
   transition={{
-    duration: 2.8,
+    duration: 6,
+    times: [0, 0.2, 0.45, 0.7, 1],
+    ease: "easeInOut",
     delay: 0.5,
-    ease: [0.16, 1, 0.3, 1],
   }}
 >
-  <img
-    src="/coin.png"
-    alt="Golden Rupee Coin"
-    className="coin-image"
-  />
+  <img src="/coin.png" alt="Golden Rupee Coin" />
 </motion.div>
 
 
+
       {/* LEFT CONTENT */}
-      <div className="hero-content w-1/2">
+      <div className="hero-content w-1/2 max-md:w-full">
 
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -78,7 +82,7 @@ function Hero() {
       </div>
 
       {/* RIGHT VISUAL */}
-      <div className="hero-visual w-1/2">
+      <div className="hero-visual w-1/2 max-md:w-full">
 
         {/* Background circles */}
         <div className="orbit orbit-one"></div>

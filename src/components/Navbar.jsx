@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import {
   Menu,
   X,
@@ -48,6 +49,7 @@ function Navbar() {
               src="/logo.png"
               alt="Arthtree Logo"
               className="w-36 md:w-60 h-auto object-contain"
+              style={{filter: 'drop-shadow(4px 4px 0.7rem white)'}}
             />
           </Link>
           </div>
@@ -128,12 +130,13 @@ function Navbar() {
 
           {/* Contact Button */}
           <div>
-          <div className="yellow-btn">
+          <div className="yellow-btn max-md:hidden! lg:flex">
           <a
             href="tel:+917990584650"
-            className=" hidden lg:flex"
+            className=" hidden lg:flex gap-3"
           >
             Get Started
+              <ArrowRight size={20} />
           </a>
           </div>
             {/* Mobile Menu Button */}
@@ -152,7 +155,7 @@ function Navbar() {
 
         {/* Mobile Navigation */}
         {mobileOpen && (
-          <div className="lg:hidden pb-6 pt-3 border-t border-white/10">
+          <div className="lg:hidden p-5 border-t border-white/10 bg-white">
 
             <Link
               to="/"
@@ -248,7 +251,7 @@ function Navbar() {
             <a
               href="tel:+917990584650"
               onClick={closeMobile}
-              className="flex items-center justify-center gap-2 mt-5 bg-[#D4AF62] text-[#071A35] py-3 rounded-lg font-bold"
+              className="flex items-center justify-center gap-2 mt-5 bg-[#D4AF62] text-[#071A35] py-3 rounded-lg font-bold m-2!"
             >
               <Phone size={18} />
               +91 7990584650

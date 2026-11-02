@@ -28,9 +28,10 @@ body {
 }
 
 .mobile-link {
+  @apply font-semibold;
   display: flex;
-  padding: 13px 5px;
-  color: white;
+  padding: 10px;
+  color: #071A35;
   font-size: 16px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
@@ -49,8 +50,8 @@ body {
 
 .mobile-sub-link {
   display: block;
-  padding: 11px 5px;
-  color: #e5e7eb;
+  padding: 11px 5px !important;
+  /* color: #e5e7eb; */
   font-size: 14px;
 }
 
@@ -70,10 +71,43 @@ body {
 
 /* LEFT CONTENT */
 
+/* LEFT CONTENT */
+
 .hero-content {
-  @apply flex items-center bg-[#0b2238] relative;
-   padding: 100px 8% 65px max(25px, calc((100vw - 1450px) / 2));
+  @apply flex items-center relative h-full bg-[#0b2238] overflow-hidden md:min-h-[750px];
+
+  padding: 100px 8% 65px max(25px, calc((100vw - 1450px) / 2));
   z-index: 2;
+  /* min-height: 750px; */
+}
+
+/* Background image animation */
+
+.hero-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/hero-bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  opacity: 0;
+  z-index: -1;
+
+  animation: bgcover 4s ease-in-out forwards;
+  animation-delay: 2s;
+}
+
+@keyframes bgcover {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
 }
 
 .hero-tagline {
@@ -294,8 +328,8 @@ body {
 }
 
 .card-top {
-  top: 29%;
-  right: 24%;
+  top: 23%;
+  right: 10%;
 }
 
 .card-bottom {
@@ -522,7 +556,7 @@ body {
 
 
 
-
+/* 
 .rolling-coin {
   position: absolute;
   width: 250px;
@@ -542,49 +576,84 @@ body {
 
 @keyframes coinJourney {
   /* Enter from left corner */
-  0% {
+  /* 0% {
     left: -10%;
     top: 0%;
-    transform: rotate(0deg);
-  }
+     transform: scaleX(-1); */
+    /* transform: rotate(0deg); */
+  /* } */
 
   /* Move diagonally upward */
-  25% {
+  /* 25% {
     left: 20%;
     top: 35%;
-    transform: rotate(360deg);
-     width: 150px;
+     transform: scaleX(-1); */
+    /* transform: rotate(360deg); */
+     /* width: 150px;
     height: 150px;
-  }
+  } */
 
-  /* Reach top center */
+  /* Reach top center
   50% {
     left: 45%;
     top: 5%;
-    transform: flipy(180deg);
+     transform: scaleX(-1);
      width: 100px;
      height: 100px;
-  }
+  } */
 
   /* Move towards right */
-  75% {
+  /* 75% {
     left: 75%;
-    top: 25%;
-    transform: rotate(1080deg);
+    top: 25%; */
+    /* transform: rotate(1080deg); */
+     /* transform: scaleX(1);
      width: 85px;
      height: 85px;
-  }
+  } */
 
   /* Move down on right side */
-  100% {
+  /* 100% {
     left: 85%;
-    top: 75%;
-    transform: rotate(0deg);
+    top: 75%; */
+    /* transform: rotate(0deg); */
+  /* }
+} */
+
+/* @media (max-width: 768px) {
+  .rolling-coin {
+    width: 55px;
+    height: 55px;
   }
+} */ */
+
+
+/* 3D JOURNEY COIN */
+
+.hero-section {
+  position: relative;
+}
+
+.journey-coin {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  z-index: 10;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+.journey-coin img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  backface-visibility: visible;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
 }
 
 @media (max-width: 768px) {
-  .rolling-coin {
+  .journey-coin {
     width: 55px;
     height: 55px;
   }
