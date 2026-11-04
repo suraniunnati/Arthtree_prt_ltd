@@ -4,6 +4,11 @@ import Navbar from "../components/Navbar.jsx"
 import Hero from "../components/Hero.jsx"
 import Solutions from "../components/Solutions.jsx"
 import Aboutarth from "../components/About-arth.jsx"
+import WhyChoose from "../components/why-choose.jsx"
+import HowItWorks from "../components/HowItWorks"
+import Testimonials from "../components/Testimonials.jsx"
+import Footer from "../components/Footer.jsx"
+import About from "../pages/About.jsx"
 
 function Home() {
   return (
@@ -11,13 +16,14 @@ function Home() {
       <Hero />
       <Solutions/>
        <Aboutarth />
+       <WhyChoose/>
+         <HowItWorks />
+          <Testimonials />
+          {/* <Footer/> */}
     </section>
   );
 }
 
-function About() {
-  return <h1 className="p-10 text-3xl">About Arthtree</h1>;
-}
 
 function Services() {
   return <h1 className="p-10 text-3xl">Our Services</h1>;
@@ -29,15 +35,21 @@ function Contact() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+      <BrowserRouter>
+      <div id="top" className="min-h-screen">
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            {/* <Route path="/cards" element={<Cards />} /> */}
+            {/* <Route path="/help" element={<Help />} /> */}
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }

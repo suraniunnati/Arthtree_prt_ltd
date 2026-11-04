@@ -596,3 +596,44 @@ body {
 .aboutarth{
   @apply relative overflow-hidden bg-[#0B2238] p-6 md:p-15 text-white;
 }
+
+/* why-choose-section */
+.why-choose{
+  @apply p-8 md:p-15 bg-white;
+}
+.why-choose .why-choose-group{
+  @apply flex flex-col items-center border-b border-[#EEEAE4] px-6 py-9 text-center transition-all duration-500 hover:bg-[#FBF8F2] sm:border-r lg:border-b-0 last:border-r-0
+}
+.why-choose .why-choose-group .part{
+  @apply mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#E9D8B6] bg-[#FBF8F0] text-[#B18B3E] transition-all duration-500 group-hover:scale-110 group-hover:bg-[#D4AF62] group-hover:text-[#071A35];
+}
+
+  /* HowItWorks-section */
+  .how-it-works{
+    @apply relative overflow-hidden bg-gradient-to-br from-[#102F45] to-[#071A2D]  text-white p-8 md:p-15;
+  }
+   .how-it-works .contact-btn{
+    @apply  mt-7 inline-flex items-center gap-3 border border-[#8293A0]/50 px-5 py-3 text-xs font-semibold text-white transition-all duration-300 hover:border-[#D4AF62] hover:bg-[#D4AF62] hover:text-[#071A35];
+   }
+  .how-it-works .number{
+    @apply relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D4AF62]/50 bg-[#102F45] text-[10px] font-semibold text-[#D4AF62] transition-all duration-300 group-hover:bg-[#D4AF62] group-hover:text-[#071A35];
+  }
+   .how-it-works .Timeline-line-part{
+    @apply relative flex items-center gap-5 border-t border-white/10 py-6 transition-all duration-300 hover:bg-white/[0.03] sm:gap-7;
+  }
+
+  /* testimonials-section */
+  .testimonials{
+    @apply  bg-[#F2EBDD] p-8 md:p-15;
+  }
+
+  /* footer */
+  .Footer{
+    @apply  bg-[#071A2B] px-6 pb-6 pt-16 text-white md:px-12 lg:px-20;
+  }
+  .Footer .main-footer{
+    @apply grid grid-cols-1 gap-12 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10;
+  }
+  .Footer .footer-btn{
+    @apply mt-7 inline-flex items-center gap-2 border border-[#D4AF62]/50 px-4 py-2.5 text-[10px] font-semibold text-[#D4AF62] transition-all hover:bg-[#D4AF62] hover:text-[#071A2B];
+  }
