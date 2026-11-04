@@ -2,12 +2,15 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "../components/Navbar.jsx"
 import Hero from "../components/Hero.jsx"
+import Solutions from "../components/Solutions.jsx"
+import Aboutarth from "../components/About-arth.jsx"
 
 function Home() {
   return (
     <section >
       <Hero />
-
+      <Solutions/>
+       <Aboutarth />
     </section>
   );
 }

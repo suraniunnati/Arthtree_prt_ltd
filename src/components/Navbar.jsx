@@ -48,8 +48,8 @@ function Navbar() {
             <img
               src="/logo.png"
               alt="Arthtree Logo"
-              className="w-36 md:w-60 h-auto object-contain"
-              style={{filter: 'drop-shadow(4px 4px 0.7rem white)'}}
+              className="w-36 md:w-80 h-auto object-contain"
+              // style={{filter: 'drop-shadow(0px 0px 0.75rem white)'}}
             />
           </Link>
           </div>
