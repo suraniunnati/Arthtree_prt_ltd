@@ -637,3 +637,12 @@ body {
   .Footer .footer-btn{
     @apply mt-7 inline-flex items-center gap-2 border border-[#D4AF62]/50 px-4 py-2.5 text-[10px] font-semibold text-[#D4AF62] transition-all hover:bg-[#D4AF62] hover:text-[#071A2B];
   }
+
+  /* About-page */
+
+  .about-second{
+    @apply  bg-white px-6 py-14 md:px-16 flex flex-col items-center;
+  }
+  .about-second .about-second-boxs{
+    @apply rounded-xl border border-[#EFE7D9] bg-[#FCFAF6] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg flex flex-col items-center gap-2;
+  }

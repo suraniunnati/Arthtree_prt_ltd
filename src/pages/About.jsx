@@ -1,78 +1,86 @@
-import React from "react";
-import { Link } from "react-router-dom";
+
+import { Eye, Target, Gem, Sprout, ArrowRight } from "lucide-react";
+import PageHero from "../components/PageHero";
+
+const values = [
+  {
+    title: "Our Vision",
+    desc: "To be a trusted financial partner for every individual and business.",
+    icon: Eye,
+  },
+  {
+    title: "Our Mission",
+    desc: "To provide innovative and reliable financial solutions.",
+    icon: Target,
+  },
+  {
+    title: "Our Values",
+    desc: "Integrity, excellence and a client-centric approach.",
+    icon: Gem,
+  },
+];
 
 export default function About() {
   return (
     <>
-      <section className="hero text-black">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-14">
+      <PageHero
+        label="ABOUT US"
+        title="About Us"
+        subtitle={"Your Trusted Financial\nGrowth Partner"}
+        icon={Sprout}
+      />
+
+      <section className="about-frist bg-[#FAF6EE] px-6 py-14 md:px-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
+          <div className="flex min-h-[300px] items-center justify-center rounded-xl bg-gradient-to-br from-[#E7D9BC] to-[#F8F1E5] p-8">
+            <div className="text-center">
+              <Sprout size={100} className="mx-auto text-[#B68B35]" />
+              <h3 className="mt-4! font-serif text-2xl font-semibold text-[#071A2B]">
+                Growing Together
+              </h3>
+              <p className="mt-2! text-sm text-slate-600">
+                Building a stronger financial future
+              </p>
+            </div>
+          </div>
+
           <div>
-            <p className="text-xs tracking-widest text-gold">— ABOUT US</p>
-            <h1 className="mt-3 font-display text-5xl">About Us</h1>
-            <p className="mt-3 text-sm leading-6">
-              Your Trusted Financial
-              <br />
-              Growth Partner
+            <p className="text-xs font-bold tracking-[0.2em] text-[#B68B35]">
+              WHO WE ARE
+            </p>
+            <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
+              Who We Are?
+            </h2>
+            <p className="mt-5! text-sm leading-7 text-slate-600">
+              At Arthtree Financial Solutions, we believe in creating long-term
+              financial value through expert guidance, transparent advice and
+              personalised solutions. Our mission is to help individuals and
+              businesses achieve their financial goals with confidence.
             </p>
           </div>
-          <div className="hidden text-8xl text-gold md:block">♧</div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 md:grid-cols-2">
-        <img
-          src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85"
-          alt="Financial advisor working"
-          className="h-72 w-full rounded-xl object-cover shadow-lg"
-        />
-
-        <div>
-          <h2 className="font-display text-3xl font-bold text-ink">
-            Who We Are?
+      <section className="about-second">
+        <div className="mx-auto max-w-7xl text-center">
+          <p className="text-xs font-bold tracking-[0.2em] text-[#B68B35]">
+            OUR VISION & MISSION
+          </p>
+          <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
+            Building a Stronger Financial Future
           </h2>
 
-          <p className="mt-5 text-sm leading-7 text-slate-600">
-            At Arthtree Financial Solutions, we believe in creating
-            long-term financial value through expert guidance,
-            transparent advice and personalised solutions.
-            Our mission is to help individuals and businesses
-            achieve their financial goals with confidence.
-          </p>
-
-          <Link
-            to="/services"
-            className="goldbtn mt-6 inline-block rounded px-5 py-3 text-sm"
-          >
-            Learn More →
-          </Link>
-        </div>
-      </section>
-
-      <section className="bg-white/70 px-6 py-14">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 text-center">
-            <p className="text-xs tracking-widest text-gold">
-              OUR VISION & MISSION
-            </p>
-            <h2 className="mt-3 font-display text-3xl text-ink">
-              Building a Stronger Financial Future
-            </h2>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            {[
-              ["◎", "Our Vision", "To be a trusted financial partner for every individual and business."],
-              ["◉", "Our Mission", "To provide innovative and reliable financial solutions."],
-              ["◇", "Our Values", "Integrity, Excellence and Client-Centric Approach."],
-            ].map((item) => (
-              <div key={item[1]} className="card rounded-xl p-7 text-center">
-                <div className="text-4xl text-gold">{item[0]}</div>
-                <h3 className="mt-3 font-display text-xl font-bold">
-                  {item[1]}
+          <div className="mt-9! grid gap-5 md:grid-cols-3">
+            {values.map(({ title, desc, icon: Icon }) => (
+              <div
+                key={title}
+                className="about-second-boxs"
+              >
+                <Icon size={34} className="mx-auto text-[#C49A43]" />
+                <h3 className="mt-4 font-serif text-xl font-semibold text-[#071A2B]">
+                  {title}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600">
-                  {item[2]}
-                </p>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{desc}</p>
               </div>
             ))}
           </div>
