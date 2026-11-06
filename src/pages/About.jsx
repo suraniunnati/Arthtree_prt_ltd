@@ -27,9 +27,8 @@ export default function About() {
         label="ABOUT US"
         title="About Us"
         subtitle={"Your Trusted Financial\nGrowth Partner"}
-        icon={Sprout}
+        image="/about-bg.png"
       />
-
       <section className="about-frist bg-[#FAF6EE] px-6 py-14 md:px-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
           <div className="flex min-h-[300px] items-center justify-center rounded-xl bg-gradient-to-br from-[#E7D9BC] to-[#F8F1E5] p-8">

@@ -646,3 +646,16 @@ body {
   .about-second .about-second-boxs{
     @apply rounded-xl border border-[#EFE7D9] bg-[#FCFAF6] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg flex flex-col items-center gap-2;
   }
+
+  /* pageHero-section */
+  .pageHero{
+    @apply relative flex min-h-[400px] items-center overflow-hidden bg-[#071A2B] pt-15 text-white md:px-16;
+    background-image: url("./public/hero-bg.png");
+    background-size:cover;
+  }
+.pageHero .bg-circle-1{
+  @apply absolute -right-10 top-[-100px] h-96 w-96 rounded-full border border-[#D4AF62]/20;
+}
+.pageHero .bg-circle-2{
+  @apply absolute right-16 top-[-40px] h-72 w-72 rounded-full border border-[#D4AF62]/20;
+}

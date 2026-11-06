@@ -9,6 +9,10 @@ import HowItWorks from "../components/HowItWorks"
 import Testimonials from "../components/Testimonials.jsx"
 import Footer from "../components/Footer.jsx"
 import About from "../pages/About.jsx"
+import Services from "../pages/services.jsx"
+import Cards from "../pages/Card.jsx"
+import Help from "../pages/HelpSupport.jsx"
+import Contact from "../pages/Contact.jsx"
 
 function Home() {
   return (
@@ -25,14 +29,6 @@ function Home() {
 }
 
 
-function Services() {
-  return <h1 className="p-10 text-3xl">Our Services</h1>;
-}
-
-function Contact() {
-  return <h1 className="p-10 text-3xl">Contact Us</h1>;
-}
-
 function App() {
   return (
       <BrowserRouter>
@@ -43,8 +39,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
-            {/* <Route path="/cards" element={<Cards />} /> */}
-            {/* <Route path="/help" element={<Help />} /> */}
+            <Route path="/cards" element={<Cards />} />
+            <Route path="/help" element={<Help />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>

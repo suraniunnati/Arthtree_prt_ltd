@@ -120,10 +120,10 @@ function Navbar() {
               About Us
             </Link>
 
-            <Link to="/support" className="nav-link">
+            <Link to="/help" className="nav-link">
               Help & Support
             </Link>
-             <Link to="/support" className="nav-link">
+             <Link to="/contact" className="nav-link">
               Contact Us
             </Link>
           </div>
