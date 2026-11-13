@@ -27,7 +27,7 @@ export default function About() {
         label="ABOUT US"
         title="About Us"
         subtitle={"Your Trusted Financial\nGrowth Partner"}
-        image="/about-bg.png"
+        image="/download.mp4"
       />
       <section className="about-frist bg-[#FAF6EE] px-6 py-14 md:px-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
