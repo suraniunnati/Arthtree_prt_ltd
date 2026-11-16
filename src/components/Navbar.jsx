@@ -40,7 +40,7 @@ function Navbar() {
     <nav className="absolute top-0 z-50 text-white w-full">
       <div className="w-full mx-auto px-5 lg:px-8">
 
-        <div className="h-25 flex items-center justify-evenly ">
+        <div className="h-25 flex items-center xl:justify-evenly justify-between px-5! xl:px-0!">
 
           {/* Logo */}
           <div className="logo">
@@ -130,7 +130,7 @@ function Navbar() {
 
           {/* Contact Button */}
           <div>
-          <div className="yellow-btn max-md:hidden! lg:flex">
+          <div className="yellow-btn max-lg:hidden! lg:flex">
           <a
             href="tel:+917990584650"
             className=" hidden lg:flex gap-3"

@@ -15,12 +15,14 @@ export default function PageHero({
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#071B2D] via-[#0A2033] to-[#030D19]" />
 
       {/* Golden Gradient Glow */}
-      <div className="absolute -right-20 top-10 -z-10 h-[450px] w-[450px] rounded-full bg-[#D4AF62]/10 blur-[130px]" />
+      <div className="absolute -right-20 top-10 -z-10 h-[450px] w-[450px] rounded-full bg-[#D4AF62]/10 blur-[130px] " />
 
       <div className="absolute -bottom-40 -left-20 -z-10 h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[120px]" />
 
+
       {/* Decorative Rings */}
       <div className="absolute -right-40 -top-52 -z-10 h-[650px] w-[650px] rounded-full border border-[#D4AF62]/15" />
+
 
       <div className="absolute -right-20 -top-28 -z-10 h-[480px] w-[480px] rounded-full border border-[#D4AF62]/20" />
 
@@ -55,7 +57,7 @@ export default function PageHero({
         >
 
           {/* Label */}
-          <div className="mb-4! flex items-center justify-center gap-3 md:justify-start">
+          <div className="mb-4! mt-10! flex items-center justify-center gap-3 md:justify-start">
             <span className="h-[2px] w-10 bg-[#D4AF62]" />
 
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#D4AF62]">
@@ -66,7 +68,7 @@ export default function PageHero({
           </div>
 
           {/* Heading */}
-          <h1 className="whitespace-pre-line font-serif text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="whitespace-pre-line font-serif text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-6xl">
             {title}
           </h1>
 
@@ -89,7 +91,8 @@ export default function PageHero({
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#071727] text-[#E4BD68] transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={19} />
             </span>
-          </motion.button>      
+          </motion.button>    
+         
         </motion.div>
 
         {/* RIGHT IMAGE */}
@@ -125,7 +128,7 @@ export default function PageHero({
     <div className="absolute h-72 w-72 rounded-full bg-[#D4AF62]/20 blur-[100px]" />
 
     {/* Animated Video */}
-    <motion.video
+    <motion.img
       src={image}
       autoPlay
       loop
@@ -139,7 +142,7 @@ export default function PageHero({
         repeat: Infinity,
         ease: "easeInOut",
       }}
-      className="relative z-10 h-[300px] w-full object-contain md:h-[450px]"
+      className="relative z-10 h-[300px] w-full object-contain md:h-[370px]"
     />
   </motion.div>
 )}

@@ -1,46 +1,119 @@
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, TrendingUp, IndianRupee } from "lucide-react";
+import {
+  ArrowRight,
+  TrendingUp,
+  IndianRupee,
+} from "lucide-react";
 
 function Hero() {
+  const [screen, setScreen] = useState("laptop");
+
+  // RESPONSIVE SCREEN DETECTION
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+
+      if (width < 640) {
+        setScreen("mobile");
+      } else if (width < 1024) {
+        setScreen("tablet");
+      } else {
+        setScreen("laptop");
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  // RESPONSIVE COIN ANIMATION
+  const coinAnimations = {
+    mobile: {
+      left: ["-15%", "0%", "30%", "50%", "70%"],
+      top: ["10%", "30%", "60%", "70%", "80%"],
+      rotateY: [0, 180, 360, 540, 720],
+      rotateZ: [0, 90, 180, 270, 360],
+      scale: [1.5, 1.3, 1.1, 0.9, 0.7],
+      opacity: [0, 1, 1, 1, 0],
+    },
+
+    tablet: {
+      left: ["-10%", "30%", "50%", "60%", "85%"],
+      top: ["10%", "25%", "35%", "45%", "50%"],
+      rotateY: [0, 180, 360, 540, 720],
+      rotateZ: [0, 90, 180, 270, 360],
+      scale: [2, 1.7, 1.4, 1.2, 0.9],
+      opacity: [0, 1, 1, 1, 0],
+    },
+
+    laptop: {
+      left: ["10%", "30%", "50%", "70%", "83%"],
+      top: ["0%", "22%", "35%", "49%", "57%"],
+      rotateY: [0, 360, 720, 1080, 1440],
+      rotateZ: [0, 360, 720, 1080, 1440],
+      scale: [3, 2.5, 1.8, 1.3, 1],
+      opacity: [0, 1, 1, 1, 0],
+    },
+  };
+
+  const coinTransition = {
+    mobile: {
+      duration: 5,
+      times: [0, 0.2, 0.45, 0.7, 1],
+      ease: "easeInOut",
+      delay: 0.3,
+    },
+
+    tablet: {
+      duration: 5.5,
+      times: [0, 0.2, 0.45, 0.7, 1],
+      ease: "easeInOut",
+      delay: 0.4,
+    },
+
+    laptop: {
+      duration: 6,
+      times: [0, 0.2, 0.45, 0.7, 1],
+      ease: "easeInOut",
+      delay: 0.5,
+    },
+  };
+
   return (
-    <section className="hero-section flex max-md:flex-col items-center justify-center w-full">
-      
+    <section className="hero-section relative flex w-full items-center justify-center overflow-hidden max-md:flex-col">
 
-{/* 3D FLIPPING COIN JOURNEY */}
-
-<motion.div
-  className="journey-coin"
-  initial={{
-    left: "-6%",
-    top: "80%",
-    rotateY: 0,
-    rotateZ: 0,
-     scale: 3,   
-    opacity: 0,
-  }}
-  animate={{
-    left: ["-6%", "12%", "30%", "49%", "80%"],
-    top: ["0%", "22%", "35%", "49%", "50%"],
-    rotateY: [0, 360, 720, 1080, 1440],
-    rotateZ: [0, 360, 720, 1080, 1440],
-    scale: [3, 2.5, 1.8, 1],  // Big to small
-    opacity: [0, 1, 1, 1,1, 0],
-  }}
-  transition={{
-    duration: 6,
-    times: [0, 0.2, 0.45, 0.7, 1],
-    ease: "easeInOut",
-    delay: 0.5,
-  }}
->
-  <img src="/coin.png" alt="Golden Rupee Coin" />
-</motion.div>
-
-
+      {/* 3D FLIPPING COIN JOURNEY */}
+      <motion.div
+        className="journey-coin absolute z-20"
+        initial={{
+          left: "-6%",
+          top: "80%",
+          rotateY: 0,
+          rotateZ: 0,
+          scale: 3,
+          opacity: 0,
+        }}
+        animate={coinAnimations[screen]}
+        transition={coinTransition[screen]}
+        style={{
+          transformStyle: "preserve-3d",
+        }}
+      >
+        <img
+          src="/coin.png"
+          alt="Golden Rupee Coin"
+          className="h-full w-full object-contain"
+        />
+      </motion.div>
 
       {/* LEFT CONTENT */}
-      <div className="hero-content w-1/2 max-md:w-full">
+      <div className="hero-content relative z-10 w-1/2 max-md:w-full">
 
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -76,15 +149,13 @@ function Hero() {
               Talk to Our Team
             </a>
           </div>
-
         </motion.div>
-
       </div>
 
       {/* RIGHT VISUAL */}
-      <div className="hero-visual w-1/2 max-md:w-full">
+      <div className="hero-visual relative w-1/2 max-md:w-full">
 
-        {/* Background circles */}
+        {/* Background Circles */}
         <div className="orbit orbit-one"></div>
         <div className="orbit orbit-two"></div>
         <div className="orbit orbit-three"></div>
@@ -97,7 +168,9 @@ function Hero() {
         {/* Main Illustration */}
         <motion.div
           className="growth-illustration"
-          animate={{ y: [0, -12, 0] }}
+          animate={{
+            y: [0, -12, 0],
+          }}
           transition={{
             duration: 5,
             repeat: Infinity,
@@ -127,7 +200,7 @@ function Hero() {
               </linearGradient>
             </defs>
 
-            {/* Plant stem */}
+            {/* Plant Stem */}
             <path d="M250 315 L250 120" stroke="#86A96A" strokeWidth="5" />
 
             {/* Leaves */}
@@ -137,61 +210,70 @@ function Hero() {
             <path d="M250 220 C211 207 199 194 207 180 C231 183 246 198 250 220Z" fill="url(#leafColor)" />
             <path d="M250 250 C277 222 300 214 316 224 C300 251 276 260 250 250Z" fill="url(#leafColor)" />
 
-            {/* Left coin */}
+            {/* Left Coin */}
             <circle cx="110" cy="300" r="49" fill="url(#goldCoin)" />
             <circle cx="110" cy="300" r="42" stroke="#FCE6A2" strokeWidth="3" />
             <text x="110" y="313" textAnchor="middle" fill="#75501D" fontSize="40" fontWeight="bold">₹</text>
 
-            {/* Right coin */}
+            {/* Right Coin */}
             <circle cx="390" cy="285" r="58" fill="url(#goldCoin)" />
             <circle cx="390" cy="285" r="50" stroke="#FCE6A2" strokeWidth="3" />
             <text x="390" y="302" textAnchor="middle" fill="#75501D" fontSize="44" fontWeight="bold">₹</text>
 
-            {/* Left coin stacks */}
+            {/* Left Coin Stacks */}
             {[0, 1, 2].map((i) => (
               <ellipse key={i} cx="170" cy={345 - i * 15} rx="65" ry="11" fill="url(#goldCoin)" stroke="#F2D17C" strokeWidth="2" />
             ))}
 
-            {/* Center coin stacks */}
+            {/* Center Coin Stacks */}
             {[0, 1, 2, 3, 4].map((i) => (
               <ellipse key={i} cx="250" cy={345 - i * 15} rx="55" ry="10" fill="url(#goldCoin)" stroke="#F2D17C" strokeWidth="2" />
             ))}
 
-            {/* Right coin stacks */}
+            {/* Right Coin Stacks */}
             {[0, 1].map((i) => (
               <ellipse key={i} cx="390" cy={350 - i * 15} rx="48" ry="10" fill="url(#goldCoin)" stroke="#F2D17C" strokeWidth="2" />
             ))}
 
-            {/* Base platform */}
+            {/* Base Platform */}
             <ellipse cx="250" cy="380" rx="205" ry="30" fill="url(#platform)" stroke="#38576A" strokeWidth="1.5" />
-
           </svg>
         </motion.div>
 
-        {/* Floating card 1 */}
+        {/* Floating Card 1 */}
         <motion.div
           className="floating-card card-top"
           animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 4, repeat: Infinity }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         >
           <div className="card-icon">
             <TrendingUp size={21} />
           </div>
+
           <div>
             <small>Plan with purpose</small>
             <h4>Grow with confidence</h4>
           </div>
         </motion.div>
 
-        {/* Floating card 2 */}
+        {/* Floating Card 2 */}
         <motion.div
           className="floating-card card-bottom"
           animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 4, repeat: Infinity }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         >
           <div className="card-icon gold-icon">
             <IndianRupee size={21} />
           </div>
+
           <div>
             <small>Smart decisions</small>
             <h4>Stronger foundations</h4>
@@ -201,9 +283,7 @@ function Hero() {
         <div className="visual-footer">
           PLAN <span>•</span> GROW <span>•</span> SUCCEED
         </div>
-
       </div>
-
     </section>
   );
 }
