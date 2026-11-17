@@ -11,18 +11,12 @@ import {
 } from "lucide-react";
 
 const services = [
-  {
-    name: "Loan",
-    submenu: [
-      "Car Loan",
-      "Home Loan",
-    ],
-  },
-  { name: "Taxation" },
-  { name: "Insurance" },
-  { name: "Accounting" },
-  { name: "Firm Registration" },
-  { name: "Subsidy" },
+  { name: "Loan", path: "/Loans" },
+  { name: "Taxation", path: "/Taxation" },
+  { name: "Insurance", path: "/Insurance" },
+  { name: "Accounting", path: "/Accounting" },
+  { name: "Firm Registration", path: "/FirmRegistration" },
+  { name: "Subsidy", path: "/Subsidy" },
 ];
 
 function Navbar() {
@@ -44,14 +38,14 @@ function Navbar() {
 
           {/* Logo */}
           <div className="logo">
-          <Link to="/" onClick={closeMobile}>
-            <img
-              src="/logo.png"
-              alt="Arthtree Logo"
-              className="w-36 md:w-60 h-auto object-contain"
+            <Link to="/" onClick={closeMobile}>
+              <img
+                src="/logo.png"
+                alt="Arthtree Logo"
+                className="w-36 md:w-60 h-auto object-contain"
               // style={{filter: 'drop-shadow(0px 0px 0.75rem white)'}}
-            />
-          </Link>
+              />
+            </Link>
           </div>
 
           {/* Desktop Menu */}
@@ -64,49 +58,24 @@ function Navbar() {
             {/* Services Dropdown */}
             <div className="relative group">
               <button className="nav-link flex items-center gap-1">
-                Services
+                <Link to="/services" className="nav-link">
+                  Services
+                </Link>
                 <ChevronDown size={16} />
               </button>
 
-              <div className="absolute left-0 top-full pt-4 w-60 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300">
-                <div className="bg-white text-[#071A35] rounded-xl shadow-xl py-3">
+              <div className="absolute left-0 top-full pt-4! w-60! invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300">
+                <div className="bg-white text-[#071A35] rounded-xl shadow-xl py-3!">
 
-                  {services.map((service) => (
-                    <div key={service.name} className="relative group/sub">
-
-                      {service.submenu ? (
-                        <>
-                          <button
-                            onClick={() => setLoanOpen(!loanOpen)}
-                            className="w-full flex justify-between items-center px-5 py-3 hover:bg-[#F5F0E5] hover:text-[#B58A3B]"
-                          >
-                            {service.name}
-                            <ChevronRight size={16} />
-                          </button>
-
-                          <div className="absolute left-full top-0 w-48 bg-white shadow-xl rounded-xl py-2 invisible opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 transition-all">
-                            {service.submenu.map((item) => (
-                              <Link
-                                key={item}
-                                to="/services"
-                                className="block px-5 py-3 hover:bg-[#F5F0E5] hover:text-[#B58A3B]"
-                              >
-                                {item}
-                              </Link>
-                            ))}
-                          </div>
-                        </>
-                      ) : (
-                        <Link
-                          to="/services"
-                          className="block px-5 py-3 hover:bg-[#F5F0E5] hover:text-[#B58A3B]"
-                        >
-                          {service.name}
-                        </Link>
-                      )}
-
-                    </div>
-                  ))}
+                {services.map((service) => (
+  <Link
+    key={service.name}
+    to={service.path}
+    className="block px-5! py-2! hover:bg-[#F5F0E5] hover:text-[#B58A3B]"
+  >
+    {service.name}
+  </Link>
+))}
 
                 </div>
               </div>
@@ -123,33 +92,33 @@ function Navbar() {
             <Link to="/help" className="nav-link">
               Help & Support
             </Link>
-             <Link to="/contact" className="nav-link">
+            <Link to="/contact" className="nav-link">
               Contact Us
             </Link>
           </div>
 
           {/* Contact Button */}
           <div>
-          <div className="yellow-btn max-lg:hidden! lg:flex">
-          <a
-            href="tel:+917990584650"
-            className=" hidden lg:flex gap-3"
-          >
-            Get Started
-              <ArrowRight size={20} />
-          </a>
-          </div>
+            <div className="yellow-btn max-lg:hidden! lg:flex">
+              <a
+                href="tel:+917990584650"
+                className=" hidden lg:flex gap-3"
+              >
+                Get Started
+                <ArrowRight size={20} />
+              </a>
+            </div>
             {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden text-[#D4AF62]"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={30} /> : <Menu size={30} />}
-          </button>
-</div>
-        
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden text-[#D4AF62]"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X size={30} /> : <Menu size={30} />}
+            </button>
+          </div>
+
 
         </div>
 
@@ -172,9 +141,8 @@ function Navbar() {
             >
               Services
               <ChevronDown
-                className={`transition-transform ${
-                  servicesOpen ? "rotate-180" : ""
-                }`}
+                className={`transition-transform ${servicesOpen ? "rotate-180" : ""
+                  }`}
                 size={18}
               />
             </button>
@@ -189,9 +157,8 @@ function Navbar() {
                 >
                   Loan
                   <ChevronDown
-                    className={`transition-transform ${
-                      loanOpen ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform ${loanOpen ? "rotate-180" : ""
+                      }`}
                     size={16}
                   />
                 </button>

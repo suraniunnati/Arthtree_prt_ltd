@@ -40,7 +40,7 @@ useEffect(() => {
   return () => window.removeEventListener("scroll", handleScroll);
 }, []);
   return (
-    <footer className="Footer">
+    <footer className="Footer relative z-10">
 
       <div className="mx-auto max-w-[1450px]">
 

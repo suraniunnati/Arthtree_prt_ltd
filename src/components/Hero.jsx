@@ -1,6 +1,6 @@
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+
 import {
   ArrowRight,
   TrendingUp,
@@ -8,109 +8,86 @@ import {
 } from "lucide-react";
 
 function Hero() {
-  const [screen, setScreen] = useState("laptop");
+  // const [screen, setScreen] = useState("laptop");
 
   // RESPONSIVE SCREEN DETECTION
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
+  // useEffect(() => {
+  //   const handleResize = () => {
+  //     const width = window.innerWidth;
 
-      if (width < 640) {
-        setScreen("mobile");
-      } else if (width < 1024) {
-        setScreen("tablet");
-      } else {
-        setScreen("laptop");
-      }
-    };
+  //     if (width < 640) {
+  //       setScreen("mobile");
+  //     } else if (width < 1024) {
+  //       setScreen("tablet");
+  //     } else {
+  //       setScreen("laptop");
+  //     }
+  //   };
 
-    handleResize();
-    window.addEventListener("resize", handleResize);
+  //   handleResize();
+  //   window.addEventListener("resize", handleResize);
 
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("resize", handleResize);
+  //   };
+  // }, []);
 
   // RESPONSIVE COIN ANIMATION
-  const coinAnimations = {
-    mobile: {
-      left: ["-15%", "0%", "30%", "50%", "70%"],
-      top: ["10%", "30%", "60%", "70%", "80%"],
-      rotateY: [0, 180, 360, 540, 720],
-      rotateZ: [0, 90, 180, 270, 360],
-      scale: [1.5, 1.3, 1.1, 0.9, 0.7],
-      opacity: [0, 1, 1, 1, 0],
-    },
+  // const coinAnimations = {
+  //   mobile: {
+  //     left: ["-15%", "0%", "30%", "50%", "70%"],
+  //     top: ["10%", "30%", "60%", "70%", "80%"],
+  //     rotateY: [0, 180, 360, 540, 720],
+  //     rotateZ: [0, 90, 180, 270, 360],
+  //     scale: [1.5, 1.3, 1.1, 0.9, 0.7],
+  //     opacity: [0, 1, 1, 1, 0],
+  //   },
 
-    tablet: {
-      left: ["-10%", "30%", "50%", "60%", "85%"],
-      top: ["10%", "25%", "35%", "45%", "50%"],
-      rotateY: [0, 180, 360, 540, 720],
-      rotateZ: [0, 90, 180, 270, 360],
-      scale: [2, 1.7, 1.4, 1.2, 0.9],
-      opacity: [0, 1, 1, 1, 0],
-    },
+  //   tablet: {
+  //     left: ["-10%", "30%", "50%", "60%", "85%"],
+  //     top: ["10%", "25%", "35%", "45%", "50%"],
+  //     rotateY: [0, 180, 360, 540, 720],
+  //     rotateZ: [0, 90, 180, 270, 360],
+  //     scale: [2, 1.7, 1.4, 1.2, 0.9],
+  //     opacity: [0, 1, 1, 1, 0],
+  //   },
 
-    laptop: {
-      left: ["10%", "30%", "50%", "70%", "83%"],
-      top: ["0%", "22%", "35%", "49%", "57%"],
-      rotateY: [0, 360, 720, 1080, 1440],
-      rotateZ: [0, 360, 720, 1080, 1440],
-      scale: [3, 2.5, 1.8, 1.3, 1],
-      opacity: [0, 1, 1, 1, 0],
-    },
-  };
+  //   laptop: {
+  //     left: ["10%", "30%", "50%", "70%", "83%"],
+  //     top: ["0%", "22%", "35%", "49%", "57%"],
+  //     rotateY: [0, 360, 720, 1080, 1440],
+  //     rotateZ: [0, 360, 720, 1080, 1440],
+  //     scale: [3, 2.5, 1.8, 1.3, 1],
+  //     opacity: [0, 1, 1, 1, 0],
+  //   },
+  // };
 
-  const coinTransition = {
-    mobile: {
-      duration: 5,
-      times: [0, 0.2, 0.45, 0.7, 1],
-      ease: "easeInOut",
-      delay: 0.3,
-    },
+  // const coinTransition = {
+  //   mobile: {
+  //     duration: 5,
+  //     times: [0, 0.2, 0.45, 0.7, 1],
+  //     ease: "easeInOut",
+  //     delay: 0.3,
+  //   },
 
-    tablet: {
-      duration: 5.5,
-      times: [0, 0.2, 0.45, 0.7, 1],
-      ease: "easeInOut",
-      delay: 0.4,
-    },
+  //   tablet: {
+  //     duration: 5.5,
+  //     times: [0, 0.2, 0.45, 0.7, 1],
+  //     ease: "easeInOut",
+  //     delay: 0.4,
+  //   },
 
-    laptop: {
-      duration: 6,
-      times: [0, 0.2, 0.45, 0.7, 1],
-      ease: "easeInOut",
-      delay: 0.5,
-    },
-  };
+  //   laptop: {
+  //     duration: 6,
+  //     times: [0, 0.2, 0.45, 0.7, 1],
+  //     ease: "easeInOut",
+  //     delay: 0.5,
+  //   },
+  // };
 
   return (
     <section className="hero-section relative flex w-full items-center justify-center overflow-hidden max-md:flex-col">
 
-      {/* 3D FLIPPING COIN JOURNEY */}
-      <motion.div
-        className="journey-coin absolute z-20"
-        initial={{
-          left: "-6%",
-          top: "80%",
-          rotateY: 0,
-          rotateZ: 0,
-          scale: 3,
-          opacity: 0,
-        }}
-        animate={coinAnimations[screen]}
-        transition={coinTransition[screen]}
-        style={{
-          transformStyle: "preserve-3d",
-        }}
-      >
-        <img
-          src="/coin.png"
-          alt="Golden Rupee Coin"
-          className="h-full w-full object-contain"
-        />
-      </motion.div>
 
       {/* LEFT CONTENT */}
       <div className="hero-content relative z-10 w-1/2 max-md:w-full">
