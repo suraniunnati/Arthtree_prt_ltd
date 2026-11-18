@@ -60,6 +60,10 @@ export default function Solutions() {
       id="services"
       className="solution"
     >
+
+      <img src="/solutoin-bg.png"
+        alt="Financial Solutions"
+  className="solution-bg w-full h-full "/>
           {/* Decorative background */}
       <div className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full border border-[#D4AF62]/10" />
 

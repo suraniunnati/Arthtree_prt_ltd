@@ -40,7 +40,7 @@ useEffect(() => {
   return () => window.removeEventListener("scroll", handleScroll);
 }, []);
   return (
-    <footer className="Footer relative z-10">
+    <footer className="Footer relative z-2">
 
       <div className="mx-auto max-w-[1450px]">
 
@@ -141,11 +141,11 @@ useEffect(() => {
               </a>
 
               <a
-                href="mailto:YOUR_EMAIL@example.com"
+                href="mailto:s.dholakiya@gmail.ca.in"
                 className="flex items-center gap-3 text-xs text-[#AAB7C0] transition-colors hover:text-[#D4AF62]"
               >
                 <Mail size={15} className="shrink-0 text-[#D4AF62]" />
-                Your business email
+                s.dholakiya@gmail.ca.in
               </a>
             </div>
 

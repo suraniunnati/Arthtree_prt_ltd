@@ -29,10 +29,10 @@ export default function About() {
         subtitle={"Your Trusted Financial\nGrowth Partner"}
         image="/about-bg.png"
       />
-      <section className="about-frist bg-[#FAF6EE] px-6 py-14 md:px-16">
+      <section className="about-frist bg-[#FAF6EE] px-6! py-14! md:px-16!">
         <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
-          <div className="flex min-h-[300px] items-center justify-center rounded-xl bg-gradient-to-br from-[#E7D9BC] to-[#F8F1E5] p-8">
-            <div className="text-center">
+          <div className="about-frist-1 flex min-h-[300px] items-center justify-center rounded-xl bg-gradient-to-br from-[#E7D9BC] to-[#F8F1E5] p-8!">
+            {/* <div className="text-center">
               <Sprout size={100} className="mx-auto text-[#B68B35]" />
               <h3 className="mt-4! font-serif text-2xl font-semibold text-[#071A2B]">
                 Growing Together
@@ -40,7 +40,7 @@ export default function About() {
               <p className="mt-2! text-sm text-slate-600">
                 Building a stronger financial future
               </p>
-            </div>
+            </div> */}
           </div>
 
           <div>

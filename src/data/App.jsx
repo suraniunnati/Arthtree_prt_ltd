@@ -1,4 +1,7 @@
+
+import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 
 import Navbar from "../components/Navbar.jsx";
 import Hero from "../components/Hero.jsx";
@@ -21,25 +24,21 @@ import Accounting from "../pages/Accounting";
 import FirmRegistration from "../pages/FirmRegistration";
 import Subsidy from "../pages/Subsidy";
 
-import GlobalCoin from "../components/GlobalCoin.jsx";
+import GlobalCoinBackground from "../components/GlobalCoinBackground";
+import ArthtreeLoader from "../components/ArthtreeLoader";
 
 function Home() {
   return (
     <section className="home-page relative">
 
-      {/* ONE COIN FOR ALL SECTIONS */}
-      <GlobalCoin />
+      {/* GLOBAL COIN BACKGROUND */}
+      <GlobalCoinBackground />
 
       <Hero />
-
       <Solutions />
-
       <Aboutarth />
-
       <WhyChoose />
-
       <HowItWorks />
-
       <Testimonials />
 
     </section>
@@ -47,14 +46,28 @@ function Home() {
 }
 
 function App() {
+  const [loading, setLoading] = useState(true);
+
   return (
     <BrowserRouter>
+
+      {/* WEBSITE LOADER */}
+      <AnimatePresence>
+        {loading && (
+          <ArthtreeLoader
+            onComplete={() => setLoading(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* MAIN WEBSITE */}
       <div id="top" className="min-h-screen">
 
         <Navbar />
 
         <main>
           <Routes>
+
             <Route path="/" element={<Home />} />
 
             <Route path="/about" element={<About />} />
@@ -66,18 +79,29 @@ function App() {
             <Route path="/help" element={<Help />} />
 
             <Route path="/contact" element={<Contact />} />
+
             <Route path="/loans" element={<Loans />} />
+
             <Route path="/taxation" element={<Taxation />} />
+
             <Route path="/insurance" element={<Insurance />} />
+
             <Route path="/accounting" element={<Accounting />} />
-            <Route path="/firmRegistration" element={<FirmRegistration />} />
+
+            <Route
+              path="/firmRegistration"
+              element={<FirmRegistration />}
+            />
+
             <Route path="/subsidy" element={<Subsidy />} />
+
           </Routes>
         </main>
 
         <Footer />
 
       </div>
+
     </BrowserRouter>
   );
 }

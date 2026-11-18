@@ -594,6 +594,15 @@ body {
   @apply p-8 md:p-15 relative overflow-hidden bg-[#F5EFE5];
 
 }
+.solution-bg {
+  @apply absolute left-0 w-full opacity-50;
+  bottom: -55%;
+ transition: bottom 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solution:hover .solution-bg {
+  bottom: 0;
+}
 
 /* About-arth */
 .aboutarth{
@@ -649,24 +658,89 @@ body {
   .about-second .about-second-boxs{
     @apply rounded-xl border border-[#EFE7D9] bg-[#FCFAF6] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg flex flex-col items-center gap-2;
   }
+  .about-frist-1{
+    background-image: url(../public/about.png);
+    background-size: cover;
+    background-position: right;
+  }
 
- 
-  
-  .global-journey-coin {
+
+
+
+.global-coin-wrapper {
   position: fixed;
-  z-index: 50;
-  width: 90px;
-  height: 90px;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
   pointer-events: none;
-  transform-style: preserve-3d;
+  z-index: 3;
   perspective: 1000px;
-  will-change: transform, left, top, opacity;
 }
 
-.global-journey-coin img {
+.global-coin-glow {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 98, 0.18),
+    transparent 70%
+  );
+  filter: blur(65px);
+}
+
+.global-coin {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: 35%;
+  top: 50%;
+  transform-style: preserve-3d;
+  opacity: 0.20;
+  filter: blur(3px)
+    drop-shadow(0 0 35px rgba(212, 175, 98, 0.35));
+  will-change: transform;
+}
+
+.global-coin img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 10px 20px rgba(214, 168, 79, 0.4));
 }
 
+@media (max-width: 768px) {
+  .global-coin {
+    width: 260px;
+    height: 260px;
+    right: -70px;
+    opacity: 0.13;
+  }
+
+  .global-coin-glow {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+.arthtree-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #efe2c4;
+  background: radial-gradient(circle,rgba(239, 226, 196, 1) 0%, rgba(239, 226, 196, 1) 70%, rgba(7, 26, 43, 1) 100%);
+  overflow: hidden;
+}
+
+.arthtree-loader-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
