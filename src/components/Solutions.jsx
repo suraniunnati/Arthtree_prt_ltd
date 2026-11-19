@@ -98,7 +98,7 @@ export default function Solutions() {
 
             return (
               <a
-                href="#contact"
+                href="/Services"
                 key={service.number}
                 className="group relative min-h-[172px] overflow-hidden border border-[#EAE2D7] bg-white p-6! transition-all duration-500 hover:-translate-y-1 hover:border-[#D4AF62]/60 hover:shadow-[0_15px_35px_rgba(16,43,67,0.08)]"
               >

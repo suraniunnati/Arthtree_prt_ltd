@@ -78,7 +78,7 @@ export default function HowItWorks() {
         <div className="relative">
 
           {/* Timeline line */}
-          <div className="absolute bottom-8 left-[22px] top-8 w-px bg-[#D4AF62]/20 sm:left-[24px]" />
+          <div className="absolute bottom-8 left-[22px] top-8 w-px bg-[#D4AF62]/20 sm:left-[22px]" />
 
           <div className="flex flex-col">
             {steps.map((step, index) => (
@@ -91,7 +91,7 @@ export default function HowItWorks() {
                   duration: 0.7,
                   delay: index * 0.15,
                 }}
-                className="Timeline-line-part group "
+                className="Timeline-line-part group"
               >
                 {/* Number */}
                 <div className="number ">
@@ -112,7 +112,7 @@ export default function HowItWorks() {
                 {/* Arrow */}
                 <ArrowRight
                   size={16}
-                  className="shrink-0 text-[#D4AF62] transition-transform duration-300 group-hover:translate-x-2"
+                  className="arrow shrink-0 text-[#D4AF62] transition-transform duration-300 group-hover:translate-x-2"
                 />
               </motion.div>
             ))}

@@ -633,6 +633,9 @@ body {
    .how-it-works .Timeline-line-part{
     @apply relative flex items-center gap-5 border-t border-white/10 py-6 transition-all duration-300 hover:bg-white/[0.03] sm:gap-7;
   }
+  .Timeline-line-part:hover .arrow{
+    @apply rotate-90
+  }
 
   /* testimonials-section */
   .testimonials{
@@ -743,4 +746,35 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.popup {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #D4AF62 #1E293B;
+  scrollbar-gutter: stable;
+  
+}
+
+/* Chrome, Edge, Safari */
+.popup::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup::-webkit-scrollbar-track {
+  background: #1E293B;
+  border-radius: 10px;
+}
+
+.popup::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #D4AF62,
+    #A88943
+  );
+  border-radius: 10px;
+}
+
+.popup::-webkit-scrollbar-thumb:hover {
+  background: #E8C879;
 }

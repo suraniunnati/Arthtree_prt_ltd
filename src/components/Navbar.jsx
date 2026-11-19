@@ -81,18 +81,18 @@ function Navbar() {
               </div>
             </div>
 
-            <Link to="/cards" className="nav-link">
+            <Link to="/Cards" className="nav-link">
               Cards
             </Link>
 
-            <Link to="/about" className="nav-link">
+            <Link to="/About" className="nav-link">
               About Us
             </Link>
 
-            <Link to="/help" className="nav-link">
+            <Link to="/HelpSupport" className="nav-link">
               Help & Support
             </Link>
-            <Link to="/contact" className="nav-link">
+            <Link to="/Contact" className="nav-link">
               Contact Us
             </Link>
           </div>
@@ -192,7 +192,7 @@ function Navbar() {
             )}
 
             <Link
-              to="/cards"
+              to="/Cards"
               onClick={closeMobile}
               className="mobile-link"
             >
@@ -200,7 +200,7 @@ function Navbar() {
             </Link>
 
             <Link
-              to="/about"
+              to="/About"
               onClick={closeMobile}
               className="mobile-link"
             >
@@ -208,7 +208,7 @@ function Navbar() {
             </Link>
 
             <Link
-              to="/support"
+              to="/HelpSupport"
               onClick={closeMobile}
               className="mobile-link"
             >

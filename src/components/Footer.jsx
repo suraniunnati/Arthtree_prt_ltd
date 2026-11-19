@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import {
   Sprout,
   Phone,
@@ -9,20 +9,19 @@ import {
 import { useState, useEffect } from "react";
 
 const quickLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Services", href: "#services" },
-  { name: "About Us", href: "#about" },
-  { name: "Why Choose Us", href: "#why-choose" },
-  { name: "Help & Support", href: "#contact" },
+  { name: "Home", href: "/",  },
+  { name: "Services", href: "/Services" },
+  { name: "About Us", href: "/About" },
+  { name: "Cards", href: "/Cards" },
+  { name: "Help & Support", href: "/HelpSupport" },
 ];
-
 const services = [
-  "Loan Assistance",
-  "Taxation",
-  "Insurance",
-  "Accounting",
-  "Firm Registration",
-  "Subsidy Guidance",
+  { name: "Loan Assistance", href: "/Loans" },
+  { name: "Taxation", href: "/Taxation" },
+  { name: "Insurance", href: "/Insurance" },
+  { name: "Accounting", href: "/Accounting" },
+  { name: "Firm Registration", href: "/FirmRegistration" },
+  { name: "Subsidy Guidance", href: "/Subsidy" },
 ];
 
 
@@ -69,14 +68,14 @@ useEffect(() => {
                 href="#"
                 className="flex h-9 w-9 items-center justify-center border border-white/15 text-xs text-[#D4AF62] hover:bg-[#D4AF62] hover:text-[#071A2B]"
               >
-                IG
+                <img src="/instagram.svg" alt="" width={24} height={24}/>
               </a>
 
               <a
                 href="#"
                 className="flex h-9 w-9 items-center justify-center border border-white/15 text-xs text-[#D4AF62] hover:bg-[#D4AF62] hover:text-[#071A2B]"
               >
-                IN
+                <img src="/linkedin.svg" alt="" width={24} height={24} />
               </a>
             </div>
           </div>
@@ -86,23 +85,23 @@ useEffect(() => {
             <h3 className="mb-6! text-[10px] font-semibold tracking-[2px] text-[#D4AF62]">
               EXPLORE
             </h3>
+<ul className="space-y-1!">
+  {quickLinks.map((link) => (
+    <li key={link.name}>
+      <Link
+        to={link.href}
+        className="group inline-flex items-center gap-1 text-xs text-[#AAB7C0] transition-colors hover:text-[#D4AF62]"
+      >
+        {link.name}
 
-            <ul className="space-y-1!">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="group inline-flex items-center gap-1 text-xs text-[#AAB7C0] transition-colors hover:text-[#D4AF62]"
-                  >
-                    {link.name}
-                    <ArrowUpRight
-                      size={11}
-                      className="opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <ArrowUpRight
+          size={11}
+          className="opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
+        />
+      </Link>
+    </li>
+  ))}
+</ul>
           </div>
 
           {/* Services */}
@@ -111,18 +110,23 @@ useEffect(() => {
               OUR SERVICES
             </h3>
 
-            <ul className="space-y-1!">
-              {services.map((service) => (
-                <li key={service}>
-                  <a
-                    href="#services"
-                    className="text-xs text-[#AAB7C0] transition-colors hover:text-[#D4AF62]"
-                  >
-                    {service}
-                  </a>
-                </li>
-              ))}
-            </ul>
+           <ul className="space-y-1!">
+  {services.map((service) => (
+    <li key={service.name}>
+      <Link
+        to={service.href}
+        className="group inline-flex items-center gap-1 text-xs text-[#AAB7C0] transition-colors hover:text-[#D4AF62]"
+      >
+        {service.name}
+
+        <ArrowUpRight
+          size={11}
+          className="opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
+        />
+      </Link>
+    </li>
+  ))}
+</ul>
           </div>
 
           {/* Contact */}

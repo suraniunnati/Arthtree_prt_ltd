@@ -314,44 +314,19 @@ export default function Loans() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="py-20! px-6! md:px-16 bg-[#0d2035] relative z-10">
-        <div className=" mx-auto text-center">
-          <span className="text-[#d6a84f] uppercase tracking-widest text-sm">
-            Why Arthtree
-          </span>
-
-          <h2 className="text-3xl md:text-5xl font-semibold mt-4!">
-            Your Goals. Our <span className="text-[#d6a84f]">Priority.</span>
-          </h2>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-14! text-left">
-            {[
-              "Multiple loan options",
-              "Guidance through the process",
-              "Personalized assistance",
-              "Support with documentation",
-            ].map((feature) => (
-              <div key={feature} className="flex gap-3 items-start">
-                <CheckCircle2 className="text-[#d6a84f] shrink-0" />
-                <p className="text-gray-300">{feature}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+     
 
      {/* LOAN DETAILS POPUP */}
 {selectedLoan && (
   <div
-    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4! backdrop-blur-md"
+    className="popup fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4! backdrop-blur-md overflow-hidden"
     onClick={() => setSelectedLoan(null)}
   >
     <motion.div
       initial={{ opacity: 0, scale: 0.9, y: 30 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       onClick={(e) => e.stopPropagation()}
-      className="relative max-h-[90vh] w-full max-w-6xl overflow-y-auto rounded-3xl border border-[#d6a84f]/40 bg-[#0b1d32] p-6! shadow-2xl md:p-10!"
+      className="relative max-h-[90vh] w-full max-w-6xl overflow-y-auto overflow-hidden border border-[#d6a84f]/40 bg-[#0b1d32] p-6! shadow-2xl md:p-10!"
     >
       {/* CLOSE BUTTON */}
       <button

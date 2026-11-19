@@ -53,7 +53,7 @@ export default function PageHero({
             duration: 1,
             ease: "easeOut",
           }}
-          className="relative z-20 text-left ml-50!"
+          className="relative z-20 text-left xl:ml-50! p-10! xl:p-0!"
         >
 
           {/* Label */}
@@ -73,7 +73,7 @@ export default function PageHero({
           </h1>
 
           {/* Subtitle */}
-          <p className="mx-auto mt-6! max-w-lg whitespace-pre-line text-sm leading-7 text-slate-300 sm:text-base md:mx-0 md:text-lg">
+          <p className="mx-auto mt-6! text-sm leading-7 text-slate-300 sm:text-base md:mx-0 md:text-lg">
             {subtitle}
           </p>
 

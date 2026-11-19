@@ -53,7 +53,7 @@ function Hero() {
     },
 
     laptop: {
-      left: ["-6%", "12%", "30%", "49%", "80%"],
+      left: ["-6%", "12%", "30%", "69%", "80%"],
       top: ["0%", "22%", "35%", "49%", "50%"],
       rotateY: [0, 360, 720, 1080, 1440],
       rotateZ: [0, 360, 720, 1080, 1440],
@@ -145,7 +145,7 @@ function Hero() {
               <ArrowRight size={20} />
             </a>
 
-            <a href="#contact" className="hero-secondary-btn">
+            <a href="/Contact" className="hero-secondary-btn">
               Talk to Our Team
             </a>
           </div>

@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
@@ -15,7 +15,7 @@ import Footer from "../components/Footer.jsx";
 import About from "../pages/About.jsx";
 import Services from "../pages/services.jsx";
 import Cards from "../pages/Card.jsx";
-import Help from "../pages/HelpSupport.jsx";
+import HelpSupport from "../pages/HelpSupport.jsx";
 import Contact from "../pages/Contact.jsx";
 import Loans from "../pages/Loans.jsx";
 import Taxation from "../pages/Taxation";
@@ -26,6 +26,7 @@ import Subsidy from "../pages/Subsidy";
 
 import GlobalCoinBackground from "../components/GlobalCoinBackground";
 import ArthtreeLoader from "../components/ArthtreeLoader";
+import ScrollToTop from "../components/ScrollToTop";
 
 function Home() {
   return (
@@ -46,17 +47,29 @@ function Home() {
 }
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [showLoader, setShowLoader] = useState(false);
+
+  useEffect(() => {
+    const hasVisited = sessionStorage.getItem("arthtreeVisited");
+
+    if (!hasVisited) {
+      setShowLoader(true);
+      sessionStorage.setItem("arthtreeVisited", "true");
+    }
+  }, []);
+
+  const handleLoaderComplete = () => {
+    setShowLoader(false);
+  };
 
   return (
     <BrowserRouter>
+     <ScrollToTop />
 
       {/* WEBSITE LOADER */}
       <AnimatePresence>
-        {loading && (
-          <ArthtreeLoader
-            onComplete={() => setLoading(false)}
-          />
+        {showLoader && (
+          <ArthtreeLoader onComplete={handleLoaderComplete} />
         )}
       </AnimatePresence>
 
@@ -76,7 +89,7 @@ function App() {
 
             <Route path="/cards" element={<Cards />} />
 
-            <Route path="/help" element={<Help />} />
+            <Route path="/HelpSupport" element={<HelpSupport />} />
 
             <Route path="/contact" element={<Contact />} />
 

@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 
@@ -14,8 +13,9 @@ export default function ArthtreeLoader({ onComplete }) {
   return (
     <motion.div
       className="arthtree-loader"
+      initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.4 }}
     >
       <video
         src="/arthtree-logo.mp4"
