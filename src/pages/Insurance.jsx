@@ -92,7 +92,7 @@ export default function Insurance() {
         <section className="px-6! pb-24! text-center">
           <h2 className="text-3xl font-bold md:text-4xl">Let's Find The Right Protection</h2>
           <p className="mt-4! text-gray-400">Talk to our team about your insurance requirements.</p>
-          <Link to="/contact" className="mt-8! inline-flex items-center gap-2 rounded-full bg-[#C9A45C] px-8 py-4 font-semibold text-[#071629]">Get In Touch <ArrowRight size={20} /></Link>
+          <Link to="/contact" className="mt-8! inline-flex items-center gap-2 rounded-full bg-[#C9A45C] px-8! py-4! font-semibold text-[#071629]">Get In Touch <ArrowRight size={20} /></Link>
         </section>
       </div>
     </main>

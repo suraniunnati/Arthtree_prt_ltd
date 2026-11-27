@@ -154,7 +154,7 @@ useEffect(() => {
             </div>
 
             <a
-              href="#contact"
+              href="/Contact"
               className="footer-btn "
             >
               Contact Us

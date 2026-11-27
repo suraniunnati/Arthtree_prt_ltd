@@ -31,8 +31,8 @@ export default function Contact() {
   image="/contact-bg.png"
 />
 
-      <section className="bg-[#FAF6EE] px-6! py-14! md:px-16!">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.4fr]">
+      <section className="bg-[#FAF6EE] px-6! py-14! md:px-26!">
+        <div className="mx-auto grid  gap-10 lg:grid-cols-[0.9fr_1.4fr]">
           <div>
             <h2 className="font-serif text-3xl font-semibold text-[#071A2B]">
               Get in Touch
@@ -67,7 +67,9 @@ export default function Contact() {
                 <span className="rounded-full bg-[#D4AF62]/20 p-3!">
                   <MapPin size={18} />
                 </span>
-                Add your actual office address here
+                Office No. 305, Shaligram Arcade,
+Near Vaishnodevi Circle, S.G. Highway,
+Ahmedabad, Gujarat, India.
               </div>
             </div>
           </div>
@@ -124,6 +126,49 @@ export default function Contact() {
           </form>
         </div>
       </section>
+
+      <section className="bg-[#FAF6EE] px-6! py-5! md:py-14! md:px-16!">
+  <div className="mx-auto">
+    <div className="mb-8! text-center">
+      <p className="text-xs font-bold tracking-[0.2em] text-[#B68B35]">
+        FIND US
+      </p>
+
+      <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
+        Visit Our Office
+      </h2>
+
+      <p className="mt-3! text-slate-600">
+        Office No. 305, Shaligram Arcade, Ahmedabad, Gujarat
+      </p>
+    </div>
+
+    <div className="overflow-hidden rounded-2xl border border-2 border-[#D4AF62]/40 shadow-xl">
+      <iframe
+        title="Arthtree Financial Solutions Office Location"
+        src="https://www.google.com/maps?q=23.0242437,72.4767437&output=embed"
+        width="100%"
+        height="450"
+        style={{ border: 0 }}
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        className="block w-full"
+      />
+    </div>
+
+    <div className="mt-5! text-center">
+      <a
+        href="https://www.google.com/maps/dir/?api=1&destination=23.0242437,72.4767437"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center rounded-full bg-[#071A2B] px-7! py-3! text-sm font-semibold text-white transition hover:bg-[#B18B3E]"
+      >
+        Get Directions →
+      </a>
+    </div>
+  </div>
+</section>
     </>
   );
 }
