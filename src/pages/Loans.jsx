@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { X, FileText } from "lucide-react";
 
+
 import { useState } from "react";
 import {
   UserRound,
@@ -26,6 +27,7 @@ const loans = [
     title: "Personal Loan",
     desc: "Smart financing with repayment on your terms.",
     icon: UserRound,
+    image:"/10_personal_finance_advisor.png",
     tag: "Personal Finance",
     about: "A personal loan helps you manage expenses such as medical emergencies, travel, weddings, education and other personal needs without providing collateral.",
     features: ["No collateral generally required", "Flexible loan tenure", "Quick application process", "Funds for multiple personal needs"],
@@ -36,6 +38,7 @@ const loans = [
     title: "Home Loan",
     desc: "Make your dream home a reality with suitable home financing.",
     icon: House,
+    image:"/01_home_loan.png",
     tag: "Home Finance",
     about: "A home loan is a financial facility that helps you purchase, construct or renovate a residential property. You repay the borrowed amount through monthly EMIs over an agreed tenure.",
     features: ["Finance for home purchase", "Home construction options", "Home renovation financing", "Flexible repayment tenure", "Potential tax benefits subject to applicable laws"],
@@ -46,6 +49,7 @@ const loans = [
     title: "Business Loan",
     desc: "Get financial support to expand and grow your business.",
     icon: BriefcaseBusiness,
+    image:"/03_business_handshake.png",
     tag: "Business Finance",
     about: "A business loan provides funding to help businesses manage operations, expand activities, purchase inventory or invest in growth opportunities.",
     features: ["Business expansion funding", "Working capital support", "Equipment purchase", "Flexible loan options"],
@@ -56,6 +60,7 @@ const loans = [
     title: "Education Loan",
     desc: "Support your educational journey and future career goals.",
     icon: GraduationCap,
+    image:"/04_education_loan.png",
     tag: "Student Finance",
     about: "An education loan helps students finance eligible higher education expenses in India or abroad, including tuition fees and other approved educational costs.",
     features: ["Tuition fee financing", "Eligible course-related expenses", "Study in India or abroad", "Repayment options as per lender policy"],
@@ -66,6 +71,7 @@ const loans = [
     title: "Car Loan",
     desc: "Finance your dream car with convenient repayment plans.",
     icon: Car,
+    image:"/02_car_loan.png",
     tag: "Vehicle Finance",
     about: "A car loan helps you purchase a new or eligible used car by financing part or all of the approved vehicle cost.",
     features: ["New car financing", "Used car financing options", "Flexible repayment tenure", "EMI-based repayment"],
@@ -76,6 +82,7 @@ const loans = [
     title: "Gold Loan",
     desc: "Access funds against eligible gold assets.",
     icon: Coins,
+    image:"/09_gold_loan.png",
     tag: "Secured Finance",
     about: "A gold loan allows eligible customers to borrow money by pledging approved gold jewellery or ornaments as security.",
     features: ["Loan against eligible gold", "Secured borrowing facility", "Multiple repayment options", "Loan amount based on gold valuation"],
@@ -86,6 +93,7 @@ const loans = [
     title: "Mortgage Loan",
     desc: "Explore financing options against eligible property.",
     icon: Building2,
+    image:"/05_graduation_finance.png",
     tag: "Property Finance",
     about: "A mortgage loan is a secured loan where eligible property is offered as collateral to obtain financing, subject to lender assessment.",
     features: ["Property-backed financing", "Funding for eligible requirements", "Repayment through EMIs", "Loan based on property valuation"],
@@ -96,6 +104,7 @@ const loans = [
     title: "Loan Against Property",
     desc: "Unlock the financial value of your owned property.",
     icon: House,
+    image:"/06_credit_card_loan.png",
     tag: "Property Finance",
     about: "Loan Against Property allows property owners to use eligible residential or commercial property as collateral to raise funds.",
     features: ["Residential property options", "Commercial property options", "Funds for eligible personal or business needs", "Repayment through EMIs"],
@@ -107,6 +116,7 @@ const loans = [
     desc: "Manage daily expenses and business cash flow.",
     icon: Wallet,
     tag: "Business Finance",
+    image:"/11_business_team.png",
     about: "A working capital loan helps businesses meet short-term operational expenses such as inventory purchases, salaries and supplier payments.",
     features: ["Daily operational funding", "Inventory management", "Cash flow support", "Short-term financing options"],
     eligibility: ["Operating business", "Business financial records", "Sufficient repayment capacity", "Lender-specific business criteria"],
@@ -116,6 +126,7 @@ const loans = [
     title: "Machinery Loan",
     desc: "Finance equipment and machinery for your business.",
     icon: Factory,
+    image:"/12_business_growth.png",
     tag: "Business Finance",
     about: "A machinery loan helps businesses purchase new or eligible used machinery and equipment for production, manufacturing or operations.",
     features: ["New machinery financing", "Eligible equipment purchase", "Business expansion support", "Repayment based on lender terms"],
@@ -126,6 +137,7 @@ const loans = [
     title: "Two Wheeler Loan",
     desc: "Make your everyday commute easier with vehicle finance.",
     icon: Bike,
+    image:"/07_wallet_cash.png",
     tag: "Vehicle Finance",
     about: "A two-wheeler loan helps finance the purchase of an eligible new or used motorcycle or scooter through monthly instalments.",
     features: ["New two-wheeler financing", "Eligible used vehicle options", "EMI-based repayment", "Flexible tenure as offered by lenders"],
@@ -136,6 +148,7 @@ const loans = [
     title: "Commercial Vehicle Loan",
     desc: "Finance vehicles for your commercial transportation needs.",
     icon: Truck,
+    image:"/08_secure_loan.png",
     tag: "Vehicle Finance",
     about: "A commercial vehicle loan helps eligible individuals and businesses purchase vehicles used for transportation, logistics and commercial activities.",
     features: ["Goods vehicle financing", "Passenger vehicle financing", "New and eligible used vehicles", "Business transportation support"],
@@ -274,16 +287,22 @@ export default function Loans() {
                   key={loan.title}
                   variants={item}
                   whileHover={{ y: -9 }}
-                  className="group relative p-7! rounded-2xl border border-white/10 bg-gradient-to-br from-[#10243b] to-[#091729] hover:border-[#d6a84f]/60 transition-all duration-300 shadow-md shadow-white/25 hover:shadow-none"
+                  className="group relative p-7! rounded-2xl border border-white/10 bg-gradient-to-br from-[#10243b] to-[#091729] hover:border-[#d6a84f]/60 transition-all duration-300 shadow-md shadow-white/25 hover:shadow-none overflow-hidden"
                 >
                   <div className="flex justify-between items-start">
                     <div className="w-14 h-14 rounded-xl bg-[#d6a84f]/10 flex items-center justify-center text-[#d6a84f] group-hover:bg-[#d6a84f] group-hover:text-[#071629] transition">
                       <Icon size={28} />
                     </div>
-
-                    <span className="text-xs text-gray-500">
+                    <div>
+                      <motion.img
+                      src={loan.image}
+                      alt={loan.title}
+                      className="pointer-events-none absolute top-2 right-4 h-30 w-30  z-0  object-content rounded-2xl transition-all duration-1000 group-hover:scale-150 group-hover:opacity-20 xl:h-44 xl:w-44 group-hover:top-10 group-hover:right-30"
+                    />
+                    </div>
+                    {/* <span className="text-xs text-gray-500">
                       {(index + 1).toString().padStart(2, "0")}
-                    </span>
+                    </span> */}
                   </div>
 
                   <span className="text-xs text-[#d6a84f] mt-7! block">
