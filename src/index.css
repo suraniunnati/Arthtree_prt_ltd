@@ -595,7 +595,7 @@ body {
 
 }
 .solution-bg {
-  @apply absolute left-0 w-full opacity-50;
+  @apply absolute left-0 w-full opacity-20;
   bottom: -55%;
  transition: bottom 2.2s cubic-bezier(0.22, 1, 0.36, 1);
 }

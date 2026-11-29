@@ -1,4 +1,4 @@
-
+import { motion } from "framer-motion";
 import {
   HandCoins,
   Calculator,
@@ -16,6 +16,7 @@ const services = [
     description:
       "Explore suitable lending options with clear guidance at every step.",
     icon: HandCoins,
+    image: "/loan.jpg",
   },
   {
     number: "02",
@@ -23,6 +24,7 @@ const services = [
     description:
       "Practical tax planning, filing support and compliance guidance.",
     icon: Calculator,
+     image: "/taxation.jpg"
   },
   {
     number: "03",
@@ -30,6 +32,7 @@ const services = [
     description:
       "Understand protection options for your family, assets and business.",
     icon: ShieldCheck,
+     image: "/Insurance.jpg"
   },
   {
     number: "04",
@@ -37,6 +40,7 @@ const services = [
     description:
       "Organised books, useful reports and dependable accounting support.",
     icon: Receipt,
+    image: "/Accounting.jpg"
   },
   {
     number: "05",
@@ -44,6 +48,7 @@ const services = [
     description:
       "Guidance through business setup and registration formalities.",
     icon: FileText,
+    image: "/registration.jpg"
   },
   {
     number: "06",
@@ -51,6 +56,7 @@ const services = [
     description:
       "Learn about relevant subsidy schemes and application requirements.",
     icon: Landmark,
+     image: "/subsidy.jpg"
   },
 ];
 
@@ -92,7 +98,7 @@ export default function Solutions() {
         </div>
 
         {/* Service cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mx-10!">
           {services.map((service) => {
             const Icon = service.icon;
 
@@ -104,6 +110,15 @@ export default function Solutions() {
               >
                 {/* Corner decoration */}
                 <div className="absolute -bottom-10 -right-10 h-20 w-20 rounded-full bg-[#F5EFE5] transition-all duration-500 group-hover:scale-[1.8] group-hover:bg-[#D4AF62]/10" />
+
+                <div className="shadow-xl rounded-2xl overflow-hidden h-40 mb-4! text-center">
+                 {/* Background Image */}
+                    <motion.img
+                      src={service.image}
+                      alt={service.title}
+                      className="pointer-events-none  z-0 object-cover h-full w-full transition-all duration-500 group-hover:scale-125 group-hover:opacity-55"
+                    />
+                    </div>
 
                 <div className="relative z-10">
                   <div className="mb-5 flex items-center justify-between">

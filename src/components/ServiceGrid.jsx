@@ -33,7 +33,7 @@ const services = [
     title: "Insurance",
     desc: "Understand protection options for your family, assets and business.",
     icon: ShieldCheck,
-    image: "/insurance.jpg",
+    image: "/Insurance.jpg",
     link: "/insurance",
   },
   {
@@ -41,7 +41,7 @@ const services = [
     title: "Accounting",
     desc: "Organised books, useful reports and dependable accounting support.",
     icon: Receipt,
-    image: "/accounting.jpg",
+    image: "/Accounting.jpg",
     link: "/accounting",
   },
   {
@@ -64,12 +64,12 @@ const services = [
 
 export default function ServiceGrid() {
   return (
-    <section className="relative overflow-hidden bg-[#F5EFE4] px-6 py-20 md:px-16">
+    <section className="relative overflow-hidden bg-[#F5EFE4] px-6! py-20! md:px-16!">
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto">
 
         {/* Heading */}
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mb-12! flex flex-col justify-between gap-6 md:flex-row md:items-end">
 
           <div>
             <p className="flex items-center gap-3 text-xs font-bold tracking-[0.25em] text-[#B18B3E]">
@@ -77,7 +77,7 @@ export default function ServiceGrid() {
               WHAT WE DO
             </p>
 
-            <h2 className="mt-3 font-serif text-4xl font-medium text-[#071A2B] md:text-5xl">
+            <h2 className="mt-3! font-serif text-4xl font-medium text-[#071A2B] md:text-5xl">
               Solutions for your{" "}
               <span className="text-[#D4AF62]">next step.</span>
             </h2>
@@ -119,7 +119,7 @@ export default function ServiceGrid() {
                     <motion.img
                       src={service.image}
                       alt={service.title}
-                      className="pointer-events-none absolute -bottom-5 -right-4 z-0 h-40 w-40 object-contain opacity-[0.16] transition-all duration-500 group-hover:scale-110 group-hover:opacity-35 md:h-44 md:w-44"
+                      className="pointer-events-none absolute -bottom-4 -right-4 z-0 h-30! w-30! object-cover rounded-2xl opacity-[0.70]  transition-all duration-500 group-hover:scale-150 group-hover:opacity-35 md:h-44 md:w-44 "
                     />
 
                     {/* Card Content */}
@@ -135,13 +135,13 @@ export default function ServiceGrid() {
 
                     </div>
 
-                    <div className="relative z-10 mt-5 max-w-[85%]">
+                    <div className="relative z-10 mt-5! max-w-[85%]">
 
                       <h3 className="font-serif text-2xl font-medium text-[#071A2B] transition-colors duration-300 group-hover:text-[#B18B3E]">
                         {service.title}
                       </h3>
 
-                      <p className="mt-2 text-sm leading-7 text-slate-500">
+                      <p className="mt-2! text-sm leading-7 text-slate-500">
                         {service.desc}
                       </p>
 
@@ -153,7 +153,7 @@ export default function ServiceGrid() {
                     </div>
 
                     {/* Bottom Corner Decoration */}
-                    <div className="absolute -bottom-9 -right-9 h-24 w-24 rounded-full bg-[#F5EFE4] transition-all duration-500 group-hover:scale-125" />
+                    <div className="absolute -bottom-9 -right-9 h-20 w-20 rounded-full bg-[#F5EFE4] transition-all duration-500 group-hover:scale-125" />
 
                   </motion.div>
 
@@ -165,7 +165,7 @@ export default function ServiceGrid() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-9 flex flex-col justify-between gap-4 border-t border-[#E4D9C7] pt-6 sm:flex-row sm:items-center">
+        <div className="mt-9! flex flex-col justify-between gap-4 border-t border-[#E4D9C7] pt-6 sm:flex-row sm:items-center">
 
           <p className="text-sm text-slate-500">
             Not sure where to start? We'll help you find the right direction.
