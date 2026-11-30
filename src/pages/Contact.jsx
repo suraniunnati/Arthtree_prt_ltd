@@ -2,34 +2,62 @@
 import { useState } from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import PageHero from "../components/PageHero";
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
     message: "",
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const subject = encodeURIComponent(`Website enquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nMessage: ${form.message}`
-    );
+    setLoading(true);
+    setStatus("");
 
-    window.location.href =
-      `mailto:info@arthtree.in?subject=${subject}&body=${body}`;
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          to_email: "suraniunnati5@gmail.com",
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+
+      setStatus("success");
+
+      setForm({
+        name: "",
+        email: "",
+        message: "",
+      });
+
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+
+      setStatus(
+        error?.text || error?.message || "Email sending failed"
+      );
+    } finally {
+      setLoading(false);
+    }
   };
-
   return (
     <>
       <PageHero
-  label="CONTACT US"
-  title="Contact Us"
-  subtitle="We'd love to hear from you"
-  image="/contact-bg.png"
-/>
+        label="CONTACT US"
+        title="Contact Us"
+        subtitle="We'd love to hear from you"
+        image="/contact-bg.png"
+      />
 
       <section className="bg-[#FAF6EE] px-6! py-14! md:px-26!">
         <div className="mx-auto grid  gap-10 lg:grid-cols-[0.9fr_1.4fr]">
@@ -68,8 +96,8 @@ export default function Contact() {
                   <MapPin size={18} />
                 </span>
                 Office No. 305, Shaligram Arcade,
-Near Vaishnodevi Circle, S.G. Highway,
-Ahmedabad, Gujarat, India.
+                Near Vaishnodevi Circle, S.G. Highway,
+                Ahmedabad, Gujarat, India.
               </div>
             </div>
           </div>
@@ -119,56 +147,74 @@ Ahmedabad, Gujarat, India.
 
             <button
               type="submit"
-              className="mt-5! rounded-md bg-[#D4AF62] px-7! py-3! text-sm font-semibold text-[#071A2B] transition hover:bg-[#c49a43]"
+              disabled={loading}
+              className="mt-5! inline-flex items-center rounded-md
+    bg-[#D4AF62] px-7! py-3! text-sm font-semibold
+    text-[#071A2B] transition hover:bg-[#c49a43]
+    disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Send Message <Send className="ml-2! inline" size={15} />
+              {loading ? "Sending..." : "Send Message"}
+
+              {!loading && <Send className="ml-2! inline" size={15} />}
             </button>
+
+            {status === "success" && (
+              <p className="mt-4! text-sm font-medium text-green-600">
+                ✓ Your message has been sent successfully!
+              </p>
+            )}
+
+            {status && status !== "success" && (
+              <p className="mt-4 text-sm text-red-600">
+                Error: {status}
+              </p>
+            )}
           </form>
         </div>
       </section>
 
       <section className="bg-[#FAF6EE] px-6! py-5! md:py-14! md:px-16!">
-  <div className="mx-auto">
-    <div className="mb-8! text-center">
-      <p className="text-xs font-bold tracking-[0.2em] text-[#B68B35]">
-        FIND US
-      </p>
+        <div className="mx-auto">
+          <div className="mb-8! text-center">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#B68B35]">
+              FIND US
+            </p>
 
-      <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
-        Visit Our Office
-      </h2>
+            <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
+              Visit Our Office
+            </h2>
 
-      <p className="mt-3! text-slate-600">
-        Office No. 305, Shaligram Arcade, Ahmedabad, Gujarat
-      </p>
-    </div>
+            <p className="mt-3! text-slate-600">
+              Office No. 305, Shaligram Arcade, Ahmedabad, Gujarat
+            </p>
+          </div>
 
-    <div className="overflow-hidden rounded-2xl border border-2 border-[#D4AF62]/40 shadow-xl">
-      <iframe
-        title="Arthtree Financial Solutions Office Location"
-        src="https://www.google.com/maps?q=23.0242437,72.4767437&output=embed"
-        width="100%"
-        height="450"
-        style={{ border: 0 }}
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        className="block w-full"
-      />
-    </div>
+          <div className="overflow-hidden rounded-2xl border border-2 border-[#D4AF62]/40 shadow-xl">
+            <iframe
+              title="Arthtree Financial Solutions Office Location"
+              src="https://www.google.com/maps?q=23.0242437,72.4767437&output=embed"
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block w-full"
+            />
+          </div>
 
-    <div className="mt-5! text-center">
-      <a
-        href="https://www.google.com/maps/dir/?api=1&destination=23.0242437,72.4767437"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center rounded-full bg-[#071A2B] px-7! py-3! text-sm font-semibold text-white transition hover:bg-[#B18B3E]"
-      >
-        Get Directions →
-      </a>
-    </div>
-  </div>
-</section>
+          <div className="mt-5! text-center">
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=23.0242437,72.4767437"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full bg-[#071A2B] px-7! py-3! text-sm font-semibold text-white transition hover:bg-[#B18B3E]"
+            >
+              Get Directions →
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

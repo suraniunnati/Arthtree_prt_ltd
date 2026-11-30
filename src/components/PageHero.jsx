@@ -9,7 +9,7 @@ export default function PageHero({
   image,
 }) {
   return (
-    <section className="relative isolate flex min-h-[520px] items-center overflow-hidden bg-[#061727] px-6 py-16 md:px-16 lg:px-24">
+    <section className="relative isolate flex min-h-[520px] items-center overflow-hidden bg-[#061727] px-6! py-16! md:px-16! lg:px-24!">
 
       {/* Background Gradient */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#071B2D] via-[#0A2033] to-[#030D19]" />
@@ -53,7 +53,7 @@ export default function PageHero({
             duration: 1,
             ease: "easeOut",
           }}
-          className="relative z-20 text-left xl:ml-50! p-10! xl:p-0!"
+          className="relative z-20 text-center md:text-left xl:ml-50! lg:p-10! xl:p-0!"
         >
 
           {/* Label */}
