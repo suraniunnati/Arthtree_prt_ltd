@@ -105,7 +105,7 @@ export default function About() {
           <motion.div
             animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-7 right-[-10px] flex h-24 w-24 flex-col items-center justify-center rounded-full border-4 border-[#0B2238] bg-[#D4AF62] text-center text-[#071A35] shadow-xl sm:-right-5 sm:h-28 sm:w-28"
+            className="absolute -bottom-7 right-[-10px] flex h-26 w-26 flex-col items-center justify-center rounded-full border-4 border-[#0B2238] bg-[#D4AF62] text-center text-[#071A35] shadow-xl sm:-right-5 sm:h-28 sm:w-28"
           >
             <Sprout size={20} strokeWidth={1.5} />
             <span className="mt-1 text-[8px] font-bold tracking-[1px]">
@@ -166,7 +166,7 @@ export default function About() {
           </a>
 
           {/* Stats */}
-          <div className="mt-10! grid grid-cols-3 gap-4 border-t border-white/10 pt-7!">
+          <div className="mt-10! grid grid-cols-3 gap-4 border-t border-white/10 pt-7! text-center xl:text-left">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.number}

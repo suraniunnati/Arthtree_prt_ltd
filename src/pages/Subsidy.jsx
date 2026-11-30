@@ -3,8 +3,16 @@ import { motion } from "framer-motion";
 
 import { Link } from "react-router-dom";
 import {
-  HandCoins, Factory, BriefcaseBusiness, Landmark,
-  FileCheck, Lightbulb, ArrowRight
+  HandCoins,
+  Factory,
+  BriefcaseBusiness,
+  Landmark,
+  FileCheck,
+  Lightbulb,
+  ArrowRight,
+  ClipboardList,
+  Search,
+  Handshake,
 } from "lucide-react";
 
 const schemes = [
@@ -17,10 +25,26 @@ const schemes = [
 ];
 
 const steps = [
-  "Understand your business requirements",
-  "Identify potentially relevant schemes",
-  "Review eligibility and documentation",
-  "Get guidance with the application process",
+  {
+    number: "01",
+    title: "Understand Your Business Requirements",
+    icon: ClipboardList,
+  },
+  {
+    number: "02",
+    title: "Identify Potentially Relevant Schemes",
+    icon: Search,
+  },
+  {
+    number: "03",
+    title: "Review Eligibility and Documentation",
+    icon: FileCheck,
+  },
+  {
+    number: "04",
+    title: "Get Guidance with the Application Process",
+    icon: Handshake,
+  },
 ];
 
 export default function Subsidy() {
@@ -82,23 +106,173 @@ export default function Subsidy() {
           </div>
         </section>
 
-        <section className="px-6! py-24! md:px-16! flex justify-center items-center">
-          <div className="mx-auto max-w-6xl">
-            <div className="text-center">
-              <p className="tracking-[4px] text-[#D6B56F]">HOW IT WORKS</p>
-              <h2 className="mt-4! text-3xl font-bold md:text-5xl">Your Journey To Subsidy Guidance</h2>
-            </div>
-            <div className="mt-12! grid gap-5 sm:grid-cols-2">
-              {steps.map((step, i) => (
-                <motion.div key={step} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-7!">
-                  <span className="text-3xl font-bold text-[#D6B56F]">0{i + 1}</span>
-                  <h3 className="mt-4! text-lg font-semibold">{step}</h3>
-                </motion.div>
-              ))}
+
+        {/* HOW IT WORKS - HORIZONTAL TIMELINE */}
+
+        <section className="relative overflow-hidden px-6! py-24! md:px-16! flex justify-center items-center">
+
+          {/* Background Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2
+    -translate-y-1/2 h-80 w-80 rounded-full
+    bg-[#C9A45C]/5 blur-[120px] pointer-events-none " />
+
+          <div className="relative z-10 mx-auto max-w-7xl">
+
+            {/* Heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="mb-20! text-center"
+            >
+              <p className="tracking-[5px] text-[#D6B56F] font-medium">
+                HOW IT WORKS
+              </p>
+
+              <h2 className="mt-4! text-3xl font-bold md:text-5xl">
+                Your Journey To{" "}
+                <span className="text-[#D6B56F]">
+                  Subsidy Guidance
+                </span>
+              </h2>
+
+              <p className="mt-5! text-gray-400 text-base md:text-lg">
+                Simple Steps. Clear Process. Hassle-Free Guidance.
+              </p>
+            </motion.div>
+
+            {/* Timeline Wrapper */}
+            <div className="relative">
+
+              {/* Connecting Line Desktop */}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{
+                  once: true,
+                  amount: 0.7,
+                }}
+                transition={{
+                  duration: 3,
+                  ease: "easeInOut",
+                }}
+                className="hidden md:block absolute top-[43px]
+          left-[12.5%] right-[12.5%] h-[2px]
+          bg-gradient-to-r from-[#8B642D] via-[#F3CB79]
+          to-[#8B642D] origin-left
+          shadow-[0_0_12px_rgba(201,164,92,0.7)]"
+              />
+
+              {/* Steps */}
+              <div className="grid grid-cols-1 gap-12 md:grid-cols-4 md:gap-5">
+
+                {steps.map((step, i) => {
+                  const Icon = step.icon;
+
+                  return (
+                    <motion.div
+                      key={step.number}
+                      initial={{ opacity: 0, y: 80, scale: 0.9 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{
+                        once: true,
+                        amount: 0.4,
+                      }}
+                      transition={{
+                        duration: 1.2,
+                        delay: i * 0.6,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="group relative flex flex-col items-center"
+                    >
+
+                      {/* Icon Circle */}
+                      <motion.div
+                        initial={{ scale: 0.4, rotate: -30, opacity: 0 }}
+                        whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+                        viewport={{
+                          once: true,
+                          amount: 0.5,
+                        }}
+                        transition={{
+                          duration: 1,
+                          delay: i * 0.6 + 0.3,
+                          type: "spring",
+                          stiffness: 80,
+                          damping: 12,
+                        }}
+                        className="relative z-10 flex h-[88px] w-[88px]
+                  shrink-0 items-center justify-center
+                  rounded-full border-2 border-[#C9A45C]
+                  bg-[#10253D] text-[#D6B56F]
+                  shadow-[0_0_25px_rgba(201,164,92,0.18)]
+                  transition-all duration-500
+                  group-hover:bg-[#C9A45C]
+                  group-hover:text-[#071629]
+                  group-hover:shadow-[0_0_35px_rgba(201,164,92,0.5)]
+                  group-hover:scale-110"
+                      >
+
+                        <Icon size={36} strokeWidth={1.7} />
+
+                        {/* Number Badge */}
+                        <span className="absolute -top-2 -right-2
+                  flex h-8 w-8 items-center justify-center
+                  rounded-full bg-[#D6B56F]
+                  text-xs font-bold text-[#071629]
+                  shadow-lg">
+                          {step.number}
+                        </span>
+
+                        {/* Mobile Connector */}
+                        {i !== steps.length - 1 && (
+                          <div className="absolute top-full mt-3
+                    h-9 w-[2px] bg-gradient-to-b
+                    from-[#C9A45C] to-transparent md:hidden" />
+                        )}
+
+                      </motion.div>
+
+                      {/* Step Content */}
+                      <div className="mt-8! flex min-h-[185px] w-full
+                flex-col items-center justify-center
+                rounded-2xl border border-white/10
+                bg-white/[0.045] px-5! py-7!
+                text-center backdrop-blur-md
+                transition-all duration-500
+                group-hover:-translate-y-2
+                group-hover:border-[#C9A45C]/50
+                group-hover:bg-[#132941]
+                group-hover:shadow-[0_15px_40px_rgba(201,164,92,0.10)]">
+
+                        <span className="text-sm font-semibold
+                  tracking-[3px] text-[#D6B56F]">
+                          STEP {step.number}
+                        </span>
+
+                        <h3 className="mt-4! text-lg font-semibold
+                  leading-7 text-white">
+                          {step.title}
+                        </h3>
+
+                        {/* Animated Bottom Line */}
+                        <div className="mt-5! h-[3px] w-12
+                  rounded-full bg-[#C9A45C]
+                  transition-all duration-500
+                  group-hover:w-24" />
+
+                      </div>
+
+                    </motion.div>
+                  );
+                })}
+
+              </div>
             </div>
           </div>
         </section>
+
 
         <section className="px-6! pb-24! text-center">
           <h2 className="text-3xl font-bold md:text-4xl">Let's Explore Your Business Opportunities</h2>
