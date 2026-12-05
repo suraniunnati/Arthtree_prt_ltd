@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import PageHero from "../components/PageHero";
-import emailjs from "@emailjs/browser";
+// import emailjs from "@emailjs/browser";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
@@ -13,43 +13,51 @@ export default function Contact() {
     message: "",
   });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setLoading(true);
-    setStatus("");
+  setLoading(true);
+  setStatus("");
 
-    try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
+  try {
+    const response = await fetch(
+      "https://formsubmit.co/ajax/suraniunnati5@gmail.com",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
           name: form.name,
           email: form.email,
           message: form.message,
-          to_email: "suraniunnati5@gmail.com",
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
+          _subject: "New Contact Message - Arthtree Website",
+        }),
+      }
+    );
 
-      setStatus("success");
+    const data = await response.json();
 
-      setForm({
-        name: "",
-        email: "",
-        message: "",
-      });
-
-    } catch (error) {
-      console.error("EmailJS Error:", error);
-
-      setStatus(
-        error?.text || error?.message || "Email sending failed"
-      );
-    } finally {
-      setLoading(false);
+    if (String(data.success) !== "true") {
+      throw new Error(data.message || "Message sending failed");
     }
-  };
+
+    setStatus("success");
+
+    setForm({
+      name: "",
+      email: "",
+      message: "",
+    });
+
+  } catch (error) {
+    console.error("Form Error:", error);
+    setStatus(error.message || "Something went wrong!");
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <>
       <PageHero

@@ -47,29 +47,20 @@ function Home() {
 }
 
 function App() {
-  const [showLoader, setShowLoader] = useState(false);
-
-  useEffect(() => {
-    const hasVisited = sessionStorage.getItem("arthtreeVisited");
-
-    if (!hasVisited) {
-      setShowLoader(true);
-      sessionStorage.setItem("arthtreeVisited", "true");
-    }
-  }, []);
-
-  const handleLoaderComplete = () => {
-    setShowLoader(false);
-  };
+  const location = useLocation();
+  const [showLoader, setShowLoader] = useState(
+    location.pathname === "/"
+  );
 
   return (
     <BrowserRouter>
      <ScrollToTop />
 
-      {/* WEBSITE LOADER */}
       <AnimatePresence>
-        {showLoader && (
-          <ArthtreeLoader onComplete={handleLoaderComplete} />
+        {showLoader && location.pathname === "/" && (
+          <ArthtreeLoader
+            onComplete={() => setShowLoader(false)}
+          />
         )}
       </AnimatePresence>
 
