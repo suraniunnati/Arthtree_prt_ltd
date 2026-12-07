@@ -794,3 +794,17 @@ body {
 .popup::-webkit-scrollbar-thumb:hover {
   background: #E8C879;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+.home-page {
+  scroll-snap-type: y mandatory;
+}
+
+.home-section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

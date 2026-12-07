@@ -1,6 +1,11 @@
 
-import { useState,useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
 import Navbar from "../components/Navbar.jsx";
@@ -28,34 +33,74 @@ import GlobalCoinBackground from "../components/GlobalCoinBackground";
 import ArthtreeLoader from "../components/ArthtreeLoader";
 import ScrollToTop from "../components/ScrollToTop";
 
+import Reveal from "../components/Reveal";
+
+// HOME PAGE
 function Home() {
   return (
-    <section className="home-page relative">
+    <div className="home-page relative">
 
-      {/* GLOBAL COIN BACKGROUND */}
-      <GlobalCoinBackground />
+      {/* HERO SECTION */}
+      <section className="relative">
+        <GlobalCoinBackground />
 
-      <Hero />
-      <Solutions />
-      <Aboutarth />
-      <WhyChoose />
-      <HowItWorks />
-      <Testimonials />
+        <Reveal y={30} amount={0.1}>
+          <Hero />
+        </Reveal>
+      </section>
 
-    </section>
+      {/* SOLUTIONS SECTION */}
+      <section>
+        <Reveal y={70}>
+          <Solutions />
+        </Reveal>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section>
+        <Reveal y={70}>
+          <Aboutarth />
+        </Reveal>
+      </section>
+
+      {/* WHY CHOOSE SECTION */}
+      <section>
+        <Reveal y={70}>
+          <WhyChoose />
+        </Reveal>
+      </section>
+
+      {/* HOW IT WORKS SECTION */}
+      <section>
+        <Reveal y={70}>
+          <HowItWorks />
+        </Reveal>
+      </section>
+
+      {/* TESTIMONIALS SECTION */}
+      <section>
+        <Reveal y={70}>
+          <Testimonials />
+        </Reveal>
+      </section>
+
+    </div>
   );
 }
 
-function App() {
+// MAIN APP CONTENT
+function AppContent() {
   const location = useLocation();
+
   const [showLoader, setShowLoader] = useState(
     location.pathname === "/"
   );
 
   return (
-    <BrowserRouter>
-     <ScrollToTop />
+    <>
+      <ScrollToTop />
 
+      {/* LOADER */}
       <AnimatePresence>
         {showLoader && location.pathname === "/" && (
           <ArthtreeLoader
@@ -64,7 +109,7 @@ function App() {
         )}
       </AnimatePresence>
 
-      {/* MAIN WEBSITE */}
+      {/* WEBSITE */}
       <div id="top" className="min-h-screen">
 
         <Navbar />
@@ -105,7 +150,15 @@ function App() {
         <Footer />
 
       </div>
+    </>
+  );
+}
 
+// BROWSER ROUTER
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }
