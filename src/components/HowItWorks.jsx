@@ -172,76 +172,10 @@ export default function HowItWorks() {
 
           {/* RIGHT CONTENT */}
           <div className="relative">
-             {/* MOBILE - ALL STEPS */}
-  <div className="flex flex-col gap-4 lg:hidden">
-
-    {steps.map((item, index) => (
-      <motion.div
-        key={item.number}
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{
-          duration: 0.8,
-          delay: 0.1,
-          ease: "easeOut",
-        }}
-        className="flex items-center gap-4 overflow-hidden
-          rounded-2xl border border-white/10
-          bg-white/[0.04] p-4!"
-      >
-
-        {/* IMAGE */}
-        <div className="flex h-24 w-24 shrink-0 items-center
-          justify-center rounded-xl bg-[#D4AF62]/10">
-
-          <img
-            src={item.image}
-            alt={item.title}
-            className="h-20 w-20 object-contain"
-          />
-
-        </div>
-
-        {/* CONTENT */}
-        <div className="min-w-0 flex-1">
-
-          <span className="text-[10px] tracking-widest
-            text-[#D4AF62]">
-            STEP {item.number}
-          </span>
-
-          <h3 className="mt-1! font-serif text-base
-            text-white">
-            {item.title}
-          </h3>
-
-          <p className="mt-2! text-xs leading-5
-            text-[#AABBC6]">
-            {item.description}
-          </p>
-
-          <div className="mt-2! flex flex-wrap gap-2">
-            {item.points.map((point) => (
-              <span
-                key={point}
-                className="rounded-full border border-[#D4AF62]/20
-                  px-2! py-1! text-[9px] text-[#D4AF62]"
-              >
-                {point}
-              </span>
-            ))}
-          </div>
-
-        </div>
-
-      </motion.div>
-    ))}
-
-  </div>
+  
 
   {/* DESKTOP - ONE STEP AT A TIME */}
-  <div className="hidden lg:block">
+  <div className="block">
 
 
             <AnimatePresence mode="wait">
@@ -262,7 +196,7 @@ export default function HowItWorks() {
 
                 {/* Top Label */}
                 <div className="flex items-center justify-between
-                  border-b border-white/10 px-6! py-4!">
+                  border-b border-white/10 px-6! sm:py-4! py-2!">
 
                   <span className="text-[10px] tracking-[3px]
                     text-[#D4AF62] font-semibold">
@@ -278,7 +212,7 @@ export default function HowItWorks() {
 
 
                 {/* Image Area */}
-                <div className="relative flex min-h-[260px]
+                <div className="relative flex min-h-[200px]
                   items-center justify-center overflow-hidden
                   bg-gradient-to-br from-[#C9A45C]/10
                   via-transparent to-[#16324A]/40 sm:min-h-[320px]">
@@ -302,17 +236,17 @@ export default function HowItWorks() {
                     initial={{ scale: 0.7, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 1 }}
-                    className="relative z-10 h-56 w-56
+                    className="relative z-10 h-40 w-40
                       object-cover sm:h-70 sm:w-70 rounded-full shadow-2xl shadow-white"
                   />
 
                   {/* Floating Number */}
-                  <div className="absolute bottom-5 left-5
+                  <div className="absolute bottom-1 left-1 sm:bottom-5 sm:left-5
                     rounded-xl border border-[#D4AF62]/20
-                    bg-[#071629]/80 px-4! py-3!
+                    bg-[#071629]/80 sm:px-4! sm:py-3! px-2! py-1!
                     backdrop-blur-lg">
 
-                    <span className="text-xs tracking-widest
+                    <span className="text-[10px] sm:text-xs tracking-widest
                       text-[#D4AF62]">
                       JOURNEY {step.number}
                     </span>
@@ -323,7 +257,7 @@ export default function HowItWorks() {
 
 
                 {/* Content */}
-                <div className="px-6! py-8! sm:px-8!">
+                <div className="px-2! py-8! sm:px-8!">
 
                   <h3 className="font-serif text-2xl text-white
                     sm:text-3xl">
