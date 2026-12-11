@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: "How can I contact your team?",
-    a: "You can call us at +91 7990584650 or email info@arthtree.in.",
+    a: "You can call us at +91 7990584650 or email s.dholakiya@gmail.co.in",
   },
 ];
 

@@ -41,7 +41,7 @@ export default function Accounting() {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, rotate: -10, scale: 0.8 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} transition={{ duration: 0.8 }}
-              className="rounded-3xl border border-[#C9A45C]/30 bg-white/5 p-10! backdrop-blur-xl">
+              className="rounded-3xl border border-[#C9A45C]/30 bg-white/5 p-5! md:p-10! backdrop-blur-xl">
               <Calculator size={75} className="text-[#D6B56F]" />
               <h2 className="mt-7! text-3xl font-bold">Clarity In Every Number</h2>
               <p className="mt-4! leading-7 text-gray-400">Better financial records help you understand your business position and plan your next steps.</p>
@@ -82,7 +82,7 @@ export default function Accounting() {
         </section>
 
         <section className="px-6! py-24! md:px-16! flex justify-center items-center">
-          <div className="mx-auto max-w-6xl rounded-3xl bg-[#C9A45C]/10 p-10! text-center md:p-16!">
+          <div className="mx-auto max-w-6xl rounded-3xl bg-[#C9A45C]/10 p-5! text-center md:p-16!">
             <h2 className="text-3xl font-bold md:text-4xl">Focus On Growing Your Business</h2>
             <p className="mx-auto mt-4! text-gray-300">Let us help you bring structure and clarity to your accounting processes.</p>
             <Link to="/contact" className="mt-8! inline-flex items-center gap-2 rounded-full bg-[#C9A45C] px-8! py-4! font-semibold text-[#071629]">Contact Our Team <ArrowRight size={20} /></Link>

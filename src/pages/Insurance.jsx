@@ -73,7 +73,7 @@ export default function Insurance() {
         </section>
 
         <section className="px-6! py-24! md:px-16!">
-          <div className="mx-auto grid gap-12 rounded-3xl border border-[#C9A45C]/30 bg-white/5 p-10 md:grid-cols-2 md:p-14!">
+          <div className="mx-auto grid gap-12 rounded-3xl border border-[#C9A45C]/30 bg-white/5 p-3! md:grid-cols-2 md:p-14!">
             <div>
               <p className="tracking-[3px] text-[#D6B56F]">WHY PLAN AHEAD?</p>
               <h2 className="mt-4! text-3xl font-bold">Build A Stronger Safety Net</h2>

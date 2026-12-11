@@ -1,191 +1,508 @@
 
+import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, TrendingUp, Sprout } from "lucide-react";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 45 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: "easeOut" },
+import {
+  Eye,
+  Target,
+  Gem,
+  HandCoins,
+  FileCheck,
+  Users,
+  Landmark,
+} from "lucide-react";
+
+import PageHero from "../components/PageHero";
+
+const values = [
+  {
+    title: "Our Vision",
+    desc: "To be a trusted financial partner for every individual and business.",
+    icon: Eye,
+  },
+  {
+    title: "Our Mission",
+    desc: "To provide innovative and reliable financial solutions.",
+    icon: Target,
+  },
+  {
+    title: "Our Values",
+    desc: "Integrity, excellence and a client-centric approach.",
+    icon: Gem,
+  },
+];
+
+const stats = [
+  {
+    id: 1,
+    value: 50,
+    prefix: "₹",
+    suffix: " Cr+",
+    title: "Loan Amount",
+    description: "Financial assistance for your goals",
+    icon: HandCoins,
+  },
+  {
+    id: 2,
+    value: 25,
+    prefix: "₹",
+    suffix: " Cr+",
+    title: "Loans Disbursed",
+    description: "Supporting financial growth",
+    icon: FileCheck,
+  },
+  {
+    id: 3,
+    value: 1000,
+    prefix: "",
+    suffix: "+",
+    title: "Happy Clients",
+    description: "Building trusted relationships",
+    icon: Users,
+  },
+  {
+    id: 4,
+    value: 500,
+    prefix: "",
+    suffix: "+",
+    title: "Successful Loans",
+    description: "Helping customers achieve their goals",
+    icon: Landmark,
+  },
+];
+
+// Animation variants
+const container = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.15,
+    },
   },
 };
 
-const stats = [
-  { number: "01", label: "Clear point of contact" },
-  { number: "360°", label: "Support across key needs" },
-  { number: "YOU", label: "At the centre of every step" },
-];
+const item = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
 
-export default function About() {
+// Animated Counter
+function Counter({ value, prefix, suffix, start }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!start) return;
+
+    let current = 0;
+    const duration = 2000;
+    const intervalTime = 20;
+
+    const step = Math.max(
+      1,
+      Math.ceil(value / (duration / intervalTime))
+    );
+
+    const timer = setInterval(() => {
+      current = Math.min(current + step, value);
+
+      setCount(current);
+
+      if (current >= value) {
+        clearInterval(timer);
+      }
+    }, intervalTime);
+
+    return () => clearInterval(timer);
+  }, [start, value]);
+
+  return (
+    <>
+      {prefix}
+      {count.toLocaleString("en-IN")}
+      {suffix}
+    </>
+  );
+}
+
+// Statistics Section
+function AboutStats() {
+  const [visible, setVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const sectionRef = useRef(null);
+
+  // Detect mobile screen
+  useEffect(() => {
+    const checkScreen = () => {
+      setIsMobile(
+        window.matchMedia("(max-width: 767px)").matches
+      );
+    };
+
+    checkScreen();
+
+    window.addEventListener("resize", checkScreen);
+
+    return () => {
+      window.removeEventListener("resize", checkScreen);
+    };
+  }, []);
+
+  // Start counter when section enters viewport
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.25,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
-      id="about"
-      className="aboutarth"
+      ref={sectionRef}
+      className="about-stats-section relative overflow-hidden bg-[#071A2B] px-5! py-20!"
     >
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border border-[#D4AF62]/10" />
-      <div className="pointer-events-none absolute -right-10 top-10 h-52 w-52 rounded-full border border-[#D4AF62]/10" />
 
-      <div className="relative mx-auto grid max-w-[1450px] items-center gap-16 lg:grid-cols-2 lg:gap-20">
+      {/* Background Decoration */}
+      <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-[#D4AF62]/10" />
 
-        {/* LEFT: Growth graphic */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="relative mx-auto w-full max-w-[540px]"
-        >
-          {/* Main graphic card */}
-          <div className="relative overflow-hidden border border-[#D4AF62]/20 bg-gradient-to-br from-[#17394F] via-[#102E44] to-[#071A2D] px-6! pb-8! pt-7! sm:px-9 sm:pt-9">
+      <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full border border-[#D4AF62]/10" />
 
-            {/* Card header */}
-            <div className="mb-12! flex justify-between gap-4 text-[8px] font-medium tracking-[2px] text-[#A9BBC6] sm:text-[9px]">
-              <span>ARTHTREE / FINANCIAL PARTNERS</span>
-              <span>EST. WITH PURPOSE</span>
-            </div>
+      <div className="relative z-10 mx-auto">
 
-            {/* Heading */}
-            <h2 className="relative z-10 font-serif text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
-              Grow
-              <br />
-              <span className="text-[#D4AF62]">forward.</span>
-            </h2>
+        {/* Heading */}
+        <div className="mb-12! text-center">
 
-            {/* Decorative circles */}
-            <div className="pointer-events-none absolute -right-20 top-24 h-64 w-64 rounded-full border border-[#D4AF62]/10" />
-            <div className="pointer-events-none absolute -right-10 top-36 h-48 w-48 rounded-full border border-[#D4AF62]/10" />
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#D4AF62]">
+            OUR ACHIEVEMENTS
+          </p>
 
-            {/* Animated growth chart */}
-            <div className="relative mt-7 h-32 w-full sm:h-40">
-              <svg
-                viewBox="0 0 500 150"
-                className="h-full w-full overflow-visible"
-                fill="none"
-                preserveAspectRatio="none"
-              >
-                <defs>
-                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#D4AF62" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#D4AF62" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-
-                <motion.path
-                  d="M0 125 C60 115 70 120 115 105 S180 120 230 90 S290 100 330 75 S410 50 500 20 L500 150 L0 150 Z"
-                  fill="url(#chartFill)"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.5, delay: 0.5 }}
-                />
-
-                <motion.path
-                  d="M0 125 C60 115 70 120 115 105 S180 120 230 90 S290 100 330 75 S410 50 500 20"
-                  stroke="#D4AF62"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 2, ease: "easeInOut", delay: 0.3 }}
-                />
-              </svg>
-            </div>
-
-            {/* Bottom label */}
-            <div className="mt-3 flex items-center gap-2 text-[9px] tracking-wider text-[#D4AF62]">
-              <TrendingUp size={13} />
-              Steady progress...
-            </div>
-          </div>
-
-          {/* Floating gold badge */}
-          <motion.div
-            animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-7 right-[-10px] flex h-26 w-26 flex-col items-center justify-center rounded-full border-4 border-[#0B2238] bg-[#D4AF62] text-center text-[#071A35] shadow-xl sm:-right-5 sm:h-28 sm:w-28"
-          >
-            <Sprout size={20} strokeWidth={1.5} />
-            <span className="mt-1 text-[8px] font-bold tracking-[1px]">
-              ROOTED IN
-            </span>
-            <span className="text-[9px] font-bold tracking-[1px]">
-              YOUR SUCCESS
-            </span>
-          </motion.div>
-        </motion.div>
-
-        {/* RIGHT: About content */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="relative"
-        >
-          {/* Label */}
-          <div className="mb-6! flex items-center gap-3">
-            <span className="h-px w-8 bg-[#D4AF62]" />
-            <span className="text-[10px] font-semibold tracking-[3px] text-[#D4AF62]">
-              ABOUT ARTHTREE
-            </span>
-          </div>
-
-          {/* Heading */}
-          <h2 className="font-serif text-4xl leading-[1.1] sm:text-5xl lg:text-[54px]">
-            Good decisions start
-            <br />
-            with <span className="text-[#D4AF62]">clear advice.</span>
+          <h2 className="mt-4! font-serif text-3xl font-semibold text-white md:text-4xl">
+            Our Success in Numbers
           </h2>
 
-          {/* Description */}
-          <p className="mt-7! text-sm leading-7 text-[#C1CDD5]">
-            Arthtree is a financial advisory and business support partner
-            focused on making important processes easier to understand. We
-            bring essential services together, so individuals, professionals
-            and businesses can move forward with clarity.
+          <p className="mx-auto mt-4! text-sm leading-7 text-slate-300">
+            Our commitment to excellence is reflected in the trust
+            and success of the people we serve.
           </p>
 
-          <p className="mt-4! text-sm leading-7 text-[#C1CDD5]">
-            Our approach is simple: listen carefully, explain your options,
-            and help you understand the next step.
-          </p>
+        </div>
 
-          {/* Button */}
-          <a
-            href="#contact"
-            className="group mt-7! inline-flex items-center gap-3 bg-[#D4AF62] px-6! py-3! text-xs font-bold text-[#071A35] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-          >
-            Get to Know Us
-            <ArrowRight
-              size={15}
-              className="transition-transform duration-300 group-hover:translate-x-1"
-            />
-          </a>
+        {/* Counter Cards */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{
+            once: !isMobile,
+            amount: 0.15,
+          }}
+          className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 md:p-5! md:mx-10!"
+        >
 
-          {/* Stats */}
-          <div className="mt-10! grid grid-cols-3 gap-4 border-t border-white/10 pt-7! text-center xl:text-left">
-            {stats.map((stat, index) => (
+          {stats.map(
+            ({ id, value, prefix, suffix, title, description, icon: Icon }, index) => (
               <motion.div
-                key={stat.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
+                key={id}
+                variants={item}
+
+                // Laptop hover effect
+                whileHover={
+                  !isMobile
+                    ? { y: -8 }
+                    : undefined
+                }
+
+                // Mobile scroll animation
+                initial={
+                  isMobile
+                    ? { opacity: 0, y: 35 }
+                    : undefined
+                }
+
+                whileInView={
+                  isMobile
+                    ? { opacity: 1, y: 0 }
+                    : undefined
+                }
+
+                viewport={
+                  isMobile
+                    ? { once: false, amount: 0.35 }
+                    : undefined
+                }
+
+                style={{
+                  transitionDelay: `${index * 100}ms`,
+                }}
+
+                className="group relative overflow-hidden rounded-2xl border border-[#D4AF62]/20 bg-white/5 p-5! text-center backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#d4b062ab] hover:bg-white/10"
               >
-                <h3 className="font-serif text-2xl text-[#D4AF62] sm:text-3xl">
-                  {stat.number}
+
+                {/* Icon */}
+                <div className="mx-auto mb-5! flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D4AF62]/10 text-[#D4AF62] transition duration-500 group-hover:bg-[#D4AF62] group-hover:text-[#071A2B]">
+                  <Icon size={27} />
+                </div>
+
+                {/* Counter */}
+                <h3 className="font-serif text-4xl font-bold text-[#D4AF62] md:text-5xl">
+                  <Counter
+                    value={value}
+                    prefix={prefix}
+                    suffix={suffix}
+                    start={visible}
+                  />
                 </h3>
-                <p className="mt-2 max-w-[130px] text-[10px] leading-5 text-[#AEBFC9]">
-                  {stat.label}
+
+                <h4 className="mt-4! text-lg font-semibold text-white">
+                  {title}
+                </h4>
+
+                <p className="mt-2! text-sm leading-6 text-slate-400">
+                  {description}
                 </p>
+
+                {/* Bottom Line */}
+                <div className="absolute bottom-0 left-1/2 h-[2px] w-10 -translate-x-1/2 rounded-full bg-[#D4AF62] transition-all duration-500 group-hover:w-30" />
+
               </motion.div>
-            ))}
-          </div>
+            )
+          )}
+
         </motion.div>
       </div>
     </section>
+  );
+}
+
+// About Page
+export default function About() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile screen
+  useEffect(() => {
+    const checkScreen = () => {
+      setIsMobile(
+        window.matchMedia("(max-width: 767px)").matches
+      );
+    };
+
+    checkScreen();
+
+    window.addEventListener("resize", checkScreen);
+
+    return () => {
+      window.removeEventListener("resize", checkScreen);
+    };
+  }, []);
+
+  return (
+    <>
+
+      {/* HERO SECTION */}
+      <PageHero
+        label="ABOUT US"
+        title="About Us"
+        subtitle={"Your Trusted Financial\nGrowth Partner"}
+        image="/about-bg.png"
+      />
+
+      {/* WHO WE ARE */}
+      <section className="about-frist bg-[#FAF6EE] px-6! py-14! md:px-16!">
+
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
+
+          <motion.div
+            initial={
+              isMobile
+                ? { opacity: 0, y: 35 }
+                : false
+            }
+            whileInView={
+              isMobile
+                ? { opacity: 1, y: 0 }
+                : undefined
+            }
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+            transition={{
+              duration: 0.7,
+              ease: "easeOut",
+            }}
+            className="about-frist-1 flex min-h-[300px] items-center justify-center rounded-xl bg-gradient-to-br from-[#E7D9BC] to-[#F8F1E5] p-8!"
+          >
+          </motion.div>
+
+          <motion.div
+            initial={
+              isMobile
+                ? { opacity: 0, y: 35 }
+                : false
+            }
+            whileInView={
+              isMobile
+                ? { opacity: 1, y: 0 }
+                : undefined
+            }
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.15,
+              ease: "easeOut",
+            }}
+          >
+
+            <p className="text-xs font-bold tracking-[0.2em] text-[#B68B35]">
+              WHO WE ARE
+            </p>
+
+            <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
+              Who We Are?
+            </h2>
+
+            <p className="mt-5! text-sm leading-7 text-slate-600">
+              At Arthtree Financial Solutions, we believe in creating long-term
+              financial value through expert guidance, transparent advice and
+              personalised solutions. Our mission is to help individuals and
+              businesses achieve their financial goals with confidence.
+            </p>
+
+          </motion.div>
+
+        </div>
+      </section>
+
+      {/* SUCCESS COUNTER SECTION */}
+      <AboutStats />
+
+      {/* VISION MISSION VALUES */}
+      <section className="about-second">
+
+        <div className="mx-auto max-w-7xl text-center">
+
+          <motion.div
+            initial={
+              isMobile
+                ? { opacity: 0, y: 30 }
+                : false
+            }
+            whileInView={
+              isMobile
+                ? { opacity: 1, y: 0 }
+                : undefined
+            }
+            viewport={{
+              once: true,
+              amount: 0.3,
+            }}
+            transition={{ duration: 0.7 }}
+          >
+
+            <p className="text-xs font-bold tracking-[0.2em] text-[#B68B35]">
+              OUR VISION & MISSION
+            </p>
+
+            <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
+              Building a Stronger Financial Future
+            </h2>
+
+          </motion.div>
+
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{
+              once: !isMobile,
+              amount: 0.2,
+            }}
+            className="mt-9! grid gap-5 md:grid-cols-3"
+          >
+
+            {values.map(({ title, desc, icon: Icon }) => (
+              <motion.div
+                key={title}
+                variants={item}
+
+                // Laptop hover effect
+                whileHover={
+                  !isMobile
+                    ? { y: -8 }
+                    : undefined
+                }
+
+                // Mobile scroll animation
+                initial={
+                  isMobile
+                    ? { opacity: 0, y: 35 }
+                    : undefined
+                }
+
+                whileInView={
+                  isMobile
+                    ? { opacity: 1, y: 0 }
+                    : undefined
+                }
+
+                viewport={
+                  isMobile
+                    ? { once: false, amount: 0.35 }
+                    : undefined
+                }
+
+                className="about-second-boxs"
+              >
+
+                <Icon
+                  size={34}
+                  className="mx-auto text-[#C49A43]"
+                />
+
+                <h3 className="mt-4 font-serif text-xl font-semibold text-[#071A2B]">
+                  {title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-slate-600">
+                  {desc}
+                </p>
+
+              </motion.div>
+            ))}
+
+          </motion.div>
+
+        </div>
+      </section>
+
+    </>
   );
 }
