@@ -93,7 +93,7 @@ export default function Solutions() {
       <img
         src="/solutoin-bg.png"
         alt="Financial Solutions"
-        className="solution-bg h-full w-full"
+        className="solution-bg h-full w-full hidden md:block"
       />
 
       {/* Decorative background */}

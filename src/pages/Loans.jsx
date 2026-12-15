@@ -231,7 +231,7 @@ export default function Loans() {
             </span>
           </h1>
 
-          <p className="mx-auto mt-6! max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
+          <p className="mx-auto mt-6! text-base leading-8 text-gray-400 md:text-lg">
             Explore financing solutions designed around your personal,
             professional, and business goals.
           </p>
