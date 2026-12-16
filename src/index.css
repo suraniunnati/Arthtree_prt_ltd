@@ -781,7 +781,7 @@ body {
   object-fit: contain;
 }
 
-.popup {
+.popup,.loan-enquiry-form {
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #D4AF62 #1E293B;
@@ -790,16 +790,16 @@ body {
 }
 
 /* Chrome, Edge, Safari */
-.popup::-webkit-scrollbar {
+.popup::-webkit-scrollbar,.loan-enquiry-form::-webkit-scrollbar,.insurance-enquiry-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.popup::-webkit-scrollbar-track {
+.popup::-webkit-scrollbar-track,.loan-enquiry-form::-webkit-scrollbar-track,.insurance-enquiry-form::-webkit-scrollbar-track {
   background: #1E293B;
   border-radius: 10px;
 }
 
-.popup::-webkit-scrollbar-thumb {
+.popup::-webkit-scrollbar-thumb,.loan-enquiry-form::-webkit-scrollbar-thumb,.insurance-enquiry-form::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
     #D4AF62,
@@ -808,7 +808,7 @@ body {
   border-radius: 10px;
 }
 
-.popup::-webkit-scrollbar-thumb:hover {
+.popup::-webkit-scrollbar-thumb:hover,.loan-enquiry-form::-webkit-scrollbar-thumb:hover,.insurance-enquiry-form::-webkit-scrollbar-thumb:hover {
   background: #E8C879;
 }
 

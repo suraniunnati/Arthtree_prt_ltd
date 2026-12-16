@@ -18,6 +18,8 @@ import {
   Truck,
   ArrowUpRight,
   CheckCircle2,
+  LoaderCircle,
+  Send,
 } from "lucide-react";
 
 const loans = [
@@ -176,9 +178,106 @@ const item = {
   },
 };
 
+// Paste your deployed Google Apps Script Web App URL here.
+const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
 export default function Loans() {
   const [selectedLoan, setSelectedLoan] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [enquiryLoan, setEnquiryLoan] = useState(null);
+  const [showEnquiry, setShowEnquiry] = useState(false);
+  const [isPreparing, setIsPreparing] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    number: "",
+    email: "",
+    city: "",
+    loanAssistanceOption: "",
+    applicantType: "",
+    loanAmount: "",
+    bestTimeToCall: "",
+    message: "",
+  });
+
+  const EnquiryLoanIcon = enquiryLoan?.icon || LoaderCircle;
+
+  const handleApplyNow = (loan) => {
+    setEnquiryLoan(loan);
+    setFormData((prev) => ({
+      ...prev,
+      loanAssistanceOption: loan.title,
+    }));
+    setSubmitMessage("");
+    setSelectedLoan(null);
+    setIsPreparing(true);
+
+    window.setTimeout(() => {
+      setIsPreparing(false);
+      setShowEnquiry(true);
+    }, 1300);
+  };
+
+  const handleFormChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleEnquirySubmit = async (event) => {
+    event.preventDefault();
+    setSubmitMessage("");
+
+    if (
+      GOOGLE_SCRIPT_URL ===
+      "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE"
+    ) {
+      setSubmitMessage(
+        "Please connect your Google Sheet first by adding the Apps Script Web App URL."
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const payload = new URLSearchParams({
+        ...formData,
+        loanAssistanceOption: enquiryLoan?.title || formData.loanAssistanceOption,
+        submittedAt: new Date().toISOString(),
+      });
+
+      // Apps Script accepts this simple form payload. no-cors means the
+      // browser cannot read Google's response, so do not treat it as a
+      // verified server-side confirmation.
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload,
+      });
+
+      setSubmitMessage(
+        "Your enquiry has been sent. Our team will contact you soon."
+      );
+      setFormData({
+        name: "",
+        number: "",
+        email: "",
+        city: "",
+        loanAssistanceOption: enquiryLoan?.title || "",
+        applicantType: "",
+        loanAmount: "",
+        bestTimeToCall: "",
+        message: "",
+      });
+    } catch (error) {
+      setSubmitMessage(
+        "Unable to send your enquiry right now. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   // DETECT MOBILE SCREEN
   useEffect(() => {
@@ -532,16 +631,313 @@ export default function Loans() {
                   on the lender's terms and assessment.
                 </p>
 
-                <a
-                  href="/contact"
-                  onClick={() => setSelectedLoan(null)}
+                <button
+                  type="button"
+                  onClick={() => handleApplyNow(selectedLoan)}
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#d6a84f] px-7! py-3! font-semibold text-[#071629] transition hover:bg-white"
                 >
                   Apply Now
                   <ArrowUpRight size={18} />
-                </a>
+                </button>
               </div>
 
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* APPLY NOW LOADING SCREEN */}
+      <AnimatePresence>
+        {isPreparing && (
+          <motion.div
+            key="loan-preparing"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[130] flex items-center justify-center bg-[#030b16]/95 p-5! backdrop-blur-lg"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              className="w-full max-w-sm rounded-3xl bg-[#0b1d32] p-10! text-center shadow-2xl flex flex-col items-center justify-center"
+            >
+              {/* Loan-specific icon with animated circular rings */}
+              <div className="relative mx-auto mb-7! flex h-35 w-35 items-center justify-center">
+                <motion.div
+                  className="absolute inset-0 rounded-full border-2 border-dashed border-[#d6a84f]/70"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+                />
+                <motion.div
+                  className="absolute inset-3 rounded-full border border-[#d6a84f]/45"
+                  animate={{ rotate: -360, scale: [1, 1.06, 1] }}
+                  transition={{
+                    rotate: { duration: 5, repeat: Infinity, ease: "linear" },
+                    scale: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                  }}
+                />
+                <motion.div
+                  className="absolute inset-[22px] rounded-full bg-[#d6a84f]/10 shadow-[0_0_30px_rgba(214,168,79,0.18)]"
+                  animate={{ scale: [0.92, 1.08, 0.92] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                />
+                <motion.div
+                  className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#d6a84f]/50 bg-[#102943] text-[#d6a84f]"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <EnquiryLoanIcon size={30} strokeWidth={1.8} />
+                </motion.div>
+                <motion.span
+                  className="absolute right-1 top-5 h-2.5 w-2.5 rounded-full bg-[#d6a84f] shadow-[0_0_12px_rgba(214,168,79,0.8)]"
+                  animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
+                  transition={{ duration: 1.4, repeat: Infinity }}
+                />
+                <motion.span
+                  className="absolute bottom-3 left-2 h-2 w-2 rounded-full bg-[#f5d58d]"
+                  animate={{ scale: [1, 1.6, 1], opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 1.7, repeat: Infinity }}
+                />
+              </div>
+              <p className="text-xs uppercase tracking-[3px] text-[#d6a84f]">
+                Arthtree Financial Solutions
+              </p>
+              <h2 className="mt-4! text-2xl font-semibold text-white">
+                Preparing Your Enquiry
+              </h2>
+              <p className="mt-3! text-sm leading-6 text-gray-400">
+                {enquiryLoan?.title || "Loan"} — please wait while we prepare
+                your application form.
+              </p>
+              <div className="mt-6! h-1.5 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 1.2, ease: "easeInOut" }}
+                  className="h-full rounded-full bg-[#d6a84f]"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* LOAN ENQUIRY FORM */}
+      <AnimatePresence>
+        {showEnquiry && (
+          <motion.div
+            key="loan-enquiry-form"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowEnquiry(false)}
+            className="loan-enquiry-form fixed inset-0 z-[140] flex items-center justify-center overflow-y-auto bg-black/85 p-3! backdrop-blur-md sm:p-5!"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 30, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.96 }}
+              transition={{ duration: 0.3 }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative my-auto max-h-[94dvh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#d6a84f]/40 bg-[#0b1d32] p-5! shadow-2xl sm:p-8! md:p-10!"
+            >
+              <button
+                type="button"
+                onClick={() => setShowEnquiry(false)}
+                aria-label="Close enquiry form"
+                className="absolute right-4 top-4 rounded-full bg-white/10 p-2! text-white transition hover:bg-[#d6a84f] hover:text-[#071629]"
+              >
+                <X size={21} />
+              </button>
+
+              <div className="mb-7! border-b border-white/10 pb-6! pr-10!">
+                <span className="text-xs uppercase tracking-[3px] text-[#d6a84f]">
+                  Arthtree Financial Solutions
+                </span>
+                <h2 className="mt-3! text-2xl font-bold text-white sm:text-3xl">
+                  Loan Enquiry Form
+                </h2>
+                <p className="mt-2! text-sm text-gray-400">
+                  Share your details and our team will get in touch with you.
+                </p>
+                {enquiryLoan && (
+                  <div className="mt-4! inline-flex items-center gap-2 rounded-full border border-[#d6a84f]/30 bg-[#d6a84f]/10 px-4! py-2! text-sm text-[#d6a84f]">
+                    <enquiryLoan.icon size={17} />
+                    {enquiryLoan.title}
+                  </div>
+                )}
+              </div>
+
+              <form onSubmit={handleEnquirySubmit} className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">Name *</label>
+                  <input
+                    name="name"
+                    value={formData.name}
+                    onChange={handleFormChange}
+                    required
+                    autoComplete="name"
+                    placeholder="Enter your full name"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4! py-3! text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#d6a84f]"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">Number *</label>
+                  <input
+                    name="number"
+                    type="tel"
+                    value={formData.number}
+                    onChange={handleFormChange}
+                    required
+                    pattern="[0-9+() -]{7,18}"
+                    autoComplete="tel"
+                    placeholder="Enter mobile number"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4! py-3! text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#d6a84f]"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">Email *</label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleFormChange}
+                    required
+                    autoComplete="email"
+                    placeholder="Enter email address"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4! py-3! text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#d6a84f]"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">City *</label>
+                  <input
+                    name="city"
+                    value={formData.city}
+                    onChange={handleFormChange}
+                    required
+                    autoComplete="address-level2"
+                    placeholder="Enter your city"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4! py-3! text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#d6a84f]"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">Loan Assistance Option *</label>
+                  <select
+                    name="loanAssistanceOption"
+                    value={formData.loanAssistanceOption}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full rounded-xl border border-white/10 bg-[#10243b] px-4! py-3! text-sm text-white outline-none focus:border-[#d6a84f]"
+                  >
+                    <option value="">Select loan type</option>
+                    {loans.map((loan) => (
+                      <option key={loan.title} value={loan.title}>{loan.title}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">I am *</label>
+                  <select
+                    name="applicantType"
+                    value={formData.applicantType}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full rounded-xl border border-white/10 bg-[#10243b] px-4! py-3! text-sm text-white outline-none focus:border-[#d6a84f]"
+                  >
+                    <option value="">Select your profile</option>
+                    <option value="Salaried">Salaried</option>
+                    <option value="Self-employed">Self-employed</option>
+                    <option value="Business Owner">Business Owner</option>
+                    <option value="Student">Student</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">Loan Amount Needed (₹) *</label>
+                  <input
+                    name="loanAmount"
+                    type="number"
+                    min="1"
+                    value={formData.loanAmount}
+                    onChange={handleFormChange}
+                    required
+                    placeholder="Enter required amount"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4! py-3! text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#d6a84f]"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2! block text-sm text-gray-300">Best Time to Call *</label>
+                  <select
+                    name="bestTimeToCall"
+                    value={formData.bestTimeToCall}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full rounded-xl border border-white/10 bg-[#10243b] px-4! py-3! text-sm text-white outline-none focus:border-[#d6a84f]"
+                  >
+                    <option value="">Select preferred time</option>
+                    <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                    <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                    <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="mb-2! block text-sm text-gray-300">
+                    Anything Else We Should Know?
+                  </label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleFormChange}
+                    rows={4}
+                    placeholder="Write any additional information (optional)"
+                    className="w-full resize-y rounded-xl border border-white/10 bg-white/5 px-4! py-3! text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#d6a84f]"
+                  />
+                </div>
+
+                {submitMessage && (
+                  <div
+                    role="status"
+                    className="sm:col-span-2 rounded-xl border border-[#d6a84f]/30 bg-[#d6a84f]/10 p-3! text-sm leading-6 text-[#f2d28e]"
+                  >
+                    {submitMessage}
+                  </div>
+                )}
+
+                <div className="sm:col-span-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowEnquiry(false)}
+                    className="rounded-full border border-white/15 px-10! py-3! text-sm font-semibold text-gray-300 transition hover:bg-white/10"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d6a84f] px-10! py-3! text-sm font-bold text-[#071629] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <LoaderCircle size={18} className="animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      <>
+                        Submit Enquiry
+                        <Send size={17} />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
             </motion.div>
           </motion.div>
         )}
