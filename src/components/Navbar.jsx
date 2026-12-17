@@ -99,7 +99,16 @@ function Navbar() {
 
           {/* Contact Button + Mobile Menu */}
           <div>
-
+           <div className="flex items-center gap-5">
+              <div className="yellow-btn max-lg:hidden! lg:flex">
+              <a
+                href="/login"
+                className="hidden gap-3 lg:flex"
+              >
+                Login
+              </a>
+            </div>
+            
             <div className="yellow-btn max-lg:hidden! lg:flex">
               <a
                 href="tel:+917990584650"
@@ -109,6 +118,7 @@ function Navbar() {
                 <ArrowRight size={20} />
               </a>
             </div>
+           </div>
 
             {/* Mobile Menu Button */}
             <button

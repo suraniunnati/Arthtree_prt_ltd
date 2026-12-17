@@ -28,6 +28,7 @@ import Insurance from "../pages/Insurance";
 import Accounting from "../pages/Accounting";
 import FirmRegistration from "../pages/FirmRegistration";
 import Subsidy from "../pages/Subsidy";
+import Login from "../pages/Login.jsx";
 
 import GlobalCoinBackground from "../components/GlobalCoinBackground";
 import ArthtreeLoader from "../components/ArthtreeLoader";
@@ -96,6 +97,9 @@ function AppContent() {
     location.pathname === "/"
   );
 
+  // Hide Navbar and Footer on Login page
+  const hideHeaderFooter = location.pathname === "/login";
+
   return (
     <>
       <ScrollToTop />
@@ -112,7 +116,8 @@ function AppContent() {
       {/* WEBSITE */}
       <div id="top" className="min-h-screen">
 
-        <Navbar />
+        {/* NAVBAR - Hidden on Login */}
+        {!hideHeaderFooter && <Navbar />}
 
         <main>
           <Routes>
@@ -137,6 +142,9 @@ function AppContent() {
 
             <Route path="/accounting" element={<Accounting />} />
 
+            {/* LOGIN PAGE */}
+            <Route path="/login" element={<Login />} />
+
             <Route
               path="/firmRegistration"
               element={<FirmRegistration />}
@@ -147,7 +155,8 @@ function AppContent() {
           </Routes>
         </main>
 
-        <Footer />
+        {/* FOOTER - Hidden on Login */}
+        {!hideHeaderFooter && <Footer />}
 
       </div>
     </>
