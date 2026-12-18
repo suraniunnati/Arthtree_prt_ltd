@@ -355,7 +355,7 @@ export default function About() {
               duration: 0.7,
               ease: "easeOut",
             }}
-            className="about-frist-1 flex min-h-[300px] items-center justify-center rounded-xl bg-gradient-to-br from-[#E7D9BC] to-[#F8F1E5] p-8!"
+            className="about-frist-1 flex min-h-[500px] items-center justify-center rounded-xl bg-gradient-to-br from-[#E7D9BC] to-[#F8F1E5] p-8!"
           >
           </motion.div>
 
@@ -388,12 +388,28 @@ export default function About() {
             <h2 className="mt-3! font-serif text-3xl font-semibold text-[#071A2B]">
               Who We Are?
             </h2>
-
-            <p className="mt-5! text-sm leading-7 text-slate-600">
-              At Arthtree Financial Solutions, we believe in creating long-term
-              financial value through expert guidance, transparent advice and
-              personalised solutions. Our mission is to help individuals and
-              businesses achieve their financial goals with confidence.
+            <p className="mt-5! text-lg font-medium text-[#071A2B]">
+              Building Financial Confidence. Creating Lasting Value.
+            </p>
+            <p className="mt-3! text-sm leading-7 text-slate-600">
+              <p>
+                At Arthtree Financial Solutions, we believe that every financial journey deserves the right guidance, a clear strategy, and a trusted partner. Founded by <b>CA Sanjay Dholakiya</b>, Arthtree was established with a vision to simplify financial complexities and empower individuals, entrepreneurs, and businesses to make smarter financial decisions.
+              </p>
+              <p>
+                With a strong foundation in financial knowledge and professional expertise, we provide comprehensive solutions across financial consulting, taxation, accounting, insurance, business registration, loans, and financial planning.
+              </p>
+              <p>
+                Under the leadership and vision of <b>CA Sanjay Dholakiya</b>, our approach goes beyond providing financial services. We focus on understanding each client's unique needs, delivering personalised solutions, maintaining complete transparency, and building relationships based on trust and reliability.
+              </p>
+              <p>
+                We understand that every individual and business has different financial goals. That's why we combine professional expertise with practical strategies to help our clients overcome financial challenges, explore new opportunities, and achieve sustainable growth.
+              </p>
+              <p>
+                At Arthtree, our commitment is simple — to make financial decisions easier, business operations smoother, and financial futures stronger.
+              </p>
+            </p>
+            <p className="mt-3! text-sm font-bold text-[#071A2B]">
+              Arthtree Financial Solutions – Your Trusted Partner for Financial Growth and Success.
             </p>
 
           </motion.div>

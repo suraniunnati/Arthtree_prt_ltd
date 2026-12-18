@@ -280,8 +280,8 @@ export default function Login() {
 
                   <span className="h-px w-12 bg-[#D6B56F]/70" />
 
-                  <div className="flex items-center gap-3 text-[#E8C273]">
-                    <LockKeyhole size={24} />
+                  <div className="flex items-center gap-2 text-[#E8C273]">
+                    <LockKeyhole size={16} />
 
                     <span className="font-bold  text-[10px] lg:text-sm">
                       ACCOUNT ACCESS
@@ -377,7 +377,7 @@ export default function Login() {
                 {/* REMEMBER AND FORGOT */}
                 <div className="flex items-center justify-between gap-3 mb-8!">
 
-                  <label className="flex items-center gap-3 text-gray-300 text-sm cursor-pointer">
+                  <label className="flex items-center lg:gap-3 gap-0 text-gray-300 text-sm cursor-pointer">
 
                     <input
                       type="checkbox"

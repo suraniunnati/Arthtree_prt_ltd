@@ -20,6 +20,7 @@ const services = [
       "Explore suitable lending options with clear guidance at every step.",
     icon: HandCoins,
     image: "/loan.jpg",
+    link: "/loans",
   },
   {
     number: "02",
@@ -28,6 +29,7 @@ const services = [
       "Practical tax planning, filing support and compliance guidance.",
     icon: Calculator,
     image: "/taxation.jpg",
+    link: "/taxation",
   },
   {
     number: "03",
@@ -36,6 +38,7 @@ const services = [
       "Understand protection options for your family, assets and business.",
     icon: ShieldCheck,
     image: "/Insurance.jpg",
+    link: "/insurance",
   },
   {
     number: "04",
@@ -44,6 +47,7 @@ const services = [
       "Organised books, useful reports and dependable accounting support.",
     icon: Receipt,
     image: "/Accounting.jpg",
+    link: "/accounting",
   },
   {
     number: "05",
@@ -52,6 +56,7 @@ const services = [
       "Guidance through business setup and registration formalities.",
     icon: FileText,
     image: "/registration.jpg",
+    link: "/FirmRegistration",
   },
   {
     number: "06",
@@ -60,6 +65,7 @@ const services = [
       "Learn about relevant subsidy schemes and application requirements.",
     icon: Landmark,
     image: "/subsidy.jpg",
+    link: "/subsidy",
   },
 ];
 
@@ -135,7 +141,7 @@ export default function Solutions() {
 
             return (
               <motion.a
-                href="/Services"
+                href={service.link}
                 key={service.number}
 
                 // LAPTOP: Original card hover
